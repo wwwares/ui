@@ -1,5 +1,13 @@
 # @wwwares/ui-react
 
+## 0.7.3
+
+### Patch Changes
+
+- dark mode patches
+- Updated dependencies
+  - @wwwares/ui-system@0.7.2
+
 ## 0.7.2
 
 ### Patch Changes

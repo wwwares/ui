@@ -1,5 +1,11 @@
 # @wwwares/ui-system
 
+## 0.7.2
+
+### Patch Changes
+
+- dark mode patches
+
 ## 0.7.1
 
 ### Patch Changes
