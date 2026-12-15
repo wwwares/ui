@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { selectors } from "../selectors";
-import { edge } from "./_edge";
+import { edge, innerEdge } from "./_edge";
 
 export const segmentedControlContainer = style({
 	display: "flex",
@@ -15,9 +15,10 @@ export const segmentedControlContainer = style({
 
 export const segmentedControlItem = style({
 	flex: 1,
+	position: "relative",
+	color: themeContract.semantic.text.default,
 	borderRadius: themeContract.radii.sm,
-	// reserve the border box so the filter-family edge
-	// doesn't shift layout between states. Mirrors the Tag's edge treatment.
+	// A transparent border keeps the size the same when the selected border appears.
 	border: "1px solid transparent",
 	cursor: "pointer",
 	justifyContent: "center",
@@ -33,6 +34,7 @@ export const segmentedControlItem = style({
 			...edge("filter", "primary", "default", { borderStyle: "solid" }),
 			color: themeContract.colors.stone["100"],
 		},
+		[`${selectors.selected}::before`]: innerEdge(themeContract.radii.sm),
 	},
 });
 

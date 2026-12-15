@@ -1,7 +1,8 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { group, is, selectors } from "../selectors";
-import { edge } from "./_edge";
+import { edge, innerEdge } from "./_edge";
+import { currentInnerEdge } from "./_inner-edge.css";
 
 export const switchRoot = style({
 	flexShrink: 0,
@@ -18,9 +19,10 @@ export const switchRoot = style({
 	...edge("well", "neutral", "default"),
 	justifyContent: "flex-end",
 
+	"::before": innerEdge(themeContract.radii.xl),
+
 	selectors: {
-		// source order = precedence (equal-specificity ties): selected beats the
-		// neutral states, and the two-state combos below beat plain selected.
+		// Each rule here overrides the ones above it.
 		[selectors.groupHover]: edge("ridge", "neutral", "hover"),
 		[selectors.groupPressed]: edge("ridge", "neutral", "pressed"),
 
@@ -30,12 +32,15 @@ export const switchRoot = style({
 			color: themeContract.colors.stone["100"],
 		},
 		[group(is.selected, is.hover)]: edge("ridge", "primary", "hover"),
-		// no hover gate — keyboard presses get pressed feedback too
+		// Keyboard presses show the pressed look too.
 		[group(is.selected, is.pressed)]: edge("ridge", "primary", "pressed"),
 	},
 });
 
 export const switchThumb = style({
+	vars: {
+		[currentInnerEdge]: themeContract.semantic.borders.ridge.interactive.neutral.innerEdge.default,
+	},
 	display: "grid",
 	position: "absolute",
 	height: "18px",
@@ -47,6 +52,8 @@ export const switchThumb = style({
 	boxShadow: `${themeContract.semantic.shadows.ridge.interactive.neutral.default}, ${themeContract.semantic.shadows.surface.floating.sm}`,
 	left: "0.25rem",
 	transform: "translateX(0px)",
+
+	"::before": innerEdge(themeContract.radii.xl),
 
 	selectors: {
 		"[data-pressed] &": {

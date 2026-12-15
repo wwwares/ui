@@ -7,6 +7,7 @@ export * from "./date-field";
 export * from "./date-picker";
 export * from "./drawer";
 export * from "./flex";
+export * from "./keycode";
 export * from "./menu";
 export * from "./modal";
 export * from "./radio";

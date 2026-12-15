@@ -14,6 +14,7 @@ export {
 	type DrawerVariants,
 	drawerStyles,
 	filterButtonStyles,
+	keycode,
 	labelTextStyles,
 	lightTheme,
 	darkTheme,

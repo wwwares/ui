@@ -3,7 +3,7 @@ import { themeContract } from "./contract.css";
 import { tailwindColors } from "./colors";
 import { spacing } from "./spacing";
 import { radii } from "./radii";
-import { withLighten, withOpacity } from "./utils";
+import { withBand, withDarken, withLighten, withOpacity } from "./utils";
 
 export const darkTheme = createTheme(themeContract, {
 	radii,
@@ -53,19 +53,19 @@ export const darkTheme = createTheme(themeContract, {
 			raised: {
 				interactive: {
 					primary: {
-						default: `linear-gradient(180deg, ${tailwindColors.blue[500]}, ${tailwindColors.blue[500]}, ${tailwindColors.blue[600]}, ${tailwindColors.blue[500]})`,
-						hover: `linear-gradient(180deg, ${tailwindColors.blue[500]}, ${tailwindColors.blue[500]}, ${tailwindColors.blue[600]}, ${tailwindColors.blue[500]})`,
-						pressed: `linear-gradient(180deg, ${tailwindColors.blue[500]}, ${tailwindColors.blue[500]}, ${tailwindColors.blue[600]}, ${tailwindColors.blue[500]})`,
+						default: withBand(tailwindColors.blue[500], tailwindColors.blue[600]),
+						hover: withBand(withLighten(tailwindColors.blue[500], 9), tailwindColors.blue[600]),
+						pressed: withBand(withDarken(tailwindColors.blue[500], 3), tailwindColors.blue[600]),
 					},
 					neutral: {
-						default: withLighten(tailwindColors.neutral[800], 4),
-						hover: withLighten(tailwindColors.neutral[800], 10),
-						pressed: withLighten(tailwindColors.neutral[800], 10),
+						default: withBand("#343434", "rgb(0 0 0 / 0.25)"),
+						hover: withBand(withLighten("#343434", 9), "rgb(0 0 0 / 0.25)"),
+						pressed: withBand(withDarken("#343434", 3), "rgb(0 0 0 / 0.25)"),
 					},
 					danger: {
-						default: `linear-gradient(180deg, ${tailwindColors.red[500]}, ${tailwindColors.red[500]}, ${tailwindColors.red[600]}, ${tailwindColors.red[500]})`,
-						hover: `linear-gradient(180deg, ${tailwindColors.red[500]}, ${tailwindColors.red[500]}, ${tailwindColors.red[600]}, ${tailwindColors.red[500]})`,
-						pressed: `linear-gradient(180deg, ${tailwindColors.red[500]}, ${tailwindColors.red[500]}, ${tailwindColors.red[600]}, ${tailwindColors.red[500]})`,
+						default: withBand(tailwindColors.red[500], tailwindColors.red[600]),
+						hover: withBand(withLighten(tailwindColors.red[500], 9), tailwindColors.red[600]),
+						pressed: withBand(withDarken(tailwindColors.red[500], 3), tailwindColors.red[600]),
 					},
 				},
 			},
@@ -94,7 +94,7 @@ export const darkTheme = createTheme(themeContract, {
 				},
 			},
 			overlay: withOpacity(tailwindColors.neutral[900], 50),
-			// Raised planes sit closer to the light, so they are lighter than the page.
+			// Surfaces above the page are lighter than it.
 			surface: {
 				page: withLighten(tailwindColors.neutral[900], 1), // ~#191918
 				nav: withLighten(tailwindColors.neutral[900], 2), // ~#1b1a1a
@@ -102,7 +102,7 @@ export const darkTheme = createTheme(themeContract, {
 				floating: withLighten(tailwindColors.neutral[800], 1), // ~#282828
 				modal: withLighten(tailwindColors.neutral[800], 1), // ~#282828
 			},
-			// Structural fills sink below the page so chrome and trays read as recessed.
+			// Fills darker than the page make chrome and trays look recessed.
 			fill: {
 				chrome: withLighten(tailwindColors.neutral[950], 3),
 				band: withLighten(tailwindColors.neutral[950], 6),
@@ -111,7 +111,7 @@ export const darkTheme = createTheme(themeContract, {
 				pressed: withOpacity(tailwindColors.black, 25),
 			},
 			item: {
-				highlighted: `linear-gradient(180deg, ${withLighten(tailwindColors.neutral[800], 10)}, ${withLighten(tailwindColors.neutral[800], 4)})`,
+				highlighted: `linear-gradient(${withLighten(tailwindColors.neutral[800], 9)}, ${withLighten(tailwindColors.neutral[800], 4)})`,
 			},
 		},
 		borders: {
@@ -120,9 +120,12 @@ export const darkTheme = createTheme(themeContract, {
 				divider: tailwindColors.neutral[700],
 				ring: tailwindColors.neutral[950],
 				highlight: tailwindColors.neutral[900],
+				// A light top line and a dark bottom line make the content look raised above the header and footer.
+				fold: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.black, 50)}`,
 			},
 			item: {
-				highlighted: withOpacity(tailwindColors.white, 6),
+				highlighted: withOpacity(tailwindColors.white, 10),
+				innerEdge: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.white, 3)}`,
 			},
 			feedback: {
 				success: {
@@ -145,19 +148,34 @@ export const darkTheme = createTheme(themeContract, {
 			raised: {
 				interactive: {
 					neutral: {
-						default: tailwindColors.neutral[700],
-						hover: tailwindColors.neutral[600],
-						pressed: tailwindColors.neutral[700],
+						default: "#262626",
+						hover: "#262626",
+						pressed: "#262626",
+						innerEdge: {
+							default: `${withOpacity("#7d7c7a", 15)} ${withOpacity("#7d7c7a", 45)} ${withOpacity("#7d7c7a", 60)}`,
+							hover: `${withOpacity("#7d7c7a", 15)} ${withOpacity("#7d7c7a", 45)} ${withOpacity("#7d7c7a", 60)}`,
+							pressed: `rgb(255 255 255 / 0.12) ${withOpacity("#7d7c7a", 30)} ${withOpacity("#7d7c7a", 70)}`,
+						},
 					},
 					primary: {
 						default: tailwindColors.blue[700],
 						hover: tailwindColors.blue[700],
 						pressed: tailwindColors.blue[700],
+						innerEdge: {
+							default: `${withOpacity(tailwindColors.blue[300], 15)} ${withOpacity(tailwindColors.blue[300], 45)} ${tailwindColors.blue[300]}`,
+							hover: `${withOpacity(tailwindColors.blue[300], 15)} ${withOpacity(tailwindColors.blue[300], 45)} ${tailwindColors.blue[300]}`,
+							pressed: `rgb(255 255 255 / 0.4) ${withOpacity(tailwindColors.blue[300], 30)} ${withOpacity(tailwindColors.blue[300], 70)}`,
+						},
 					},
 					danger: {
 						default: tailwindColors.red[700],
 						hover: tailwindColors.red[700],
 						pressed: tailwindColors.red[700],
+						innerEdge: {
+							default: `${withOpacity(tailwindColors.red[300], 15)} ${withOpacity(tailwindColors.red[300], 45)} ${tailwindColors.red[300]}`,
+							hover: `${withOpacity(tailwindColors.red[300], 15)} ${withOpacity(tailwindColors.red[300], 45)} ${tailwindColors.red[300]}`,
+							pressed: `rgb(255 255 255 / 0.4) ${withOpacity(tailwindColors.red[300], 30)} ${withOpacity(tailwindColors.red[300], 70)}`,
+						},
 					},
 				},
 			},
@@ -167,11 +185,21 @@ export const darkTheme = createTheme(themeContract, {
 						default: tailwindColors.neutral[700],
 						hover: tailwindColors.neutral[600],
 						pressed: withLighten(tailwindColors.neutral[600], 5),
+						innerEdge: {
+							default: "rgb(255 255 255 / 0.28) rgb(255 255 255 / 0.07) transparent",
+							hover: "rgb(255 255 255 / 0.28) rgb(255 255 255 / 0.07) transparent",
+							pressed: "transparent",
+						},
 					},
 					primary: {
 						default: tailwindColors.blue[600],
 						hover: tailwindColors.blue[700],
 						pressed: tailwindColors.blue[700],
+						innerEdge: {
+							default: "rgb(255 255 255 / 0.55) rgb(255 255 255 / 0.28) rgb(255 255 255 / 0.28)",
+							hover: "rgb(255 255 255 / 0.55) rgb(255 255 255 / 0.28) rgb(255 255 255 / 0.28)",
+							pressed: "transparent",
+						},
 					},
 				},
 			},
@@ -189,25 +217,30 @@ export const darkTheme = createTheme(themeContract, {
 			raised: {
 				interactive: {
 					neutral: {
-						default: `0 1px 0 ${withOpacity(tailwindColors.white, 10)} inset, 0 -1px 0 ${withOpacity(tailwindColors.black, 25)} inset, 0 2px 3px ${withOpacity(tailwindColors.black, 30)}`,
-						hover: `0 1px 0 ${withOpacity(tailwindColors.white, 13)} inset, 0 -1px 0 ${withOpacity(tailwindColors.black, 25)} inset, 0 2px 4px ${withOpacity(tailwindColors.black, 30)}`,
-						pressed: `0 1px 0 ${withOpacity(tailwindColors.white, 8)}, 0 1px 0 ${withOpacity(tailwindColors.black, 40)} inset, 0 4px 16px ${withOpacity(tailwindColors.black, 31)} inset`,
+						default:
+							"inset 0 -1px 2px rgb(125 124 122 / 0.3), inset 0 0 3px rgb(125 124 122 / 0.3), inset 0 -8px 16px rgb(0 0 0 / 0.3), inset 0 9px 3px rgb(255 255 255 / 0.02)",
+						hover:
+							"inset 0 -1px 2px rgb(125 124 122 / 0.3), inset 0 0 3px rgb(125 124 122 / 0.3), inset 0 -8px 16px rgb(0 0 0 / 0.3), inset 0 9px 3px rgb(255 255 255 / 0.02)",
+						pressed:
+							"inset 0 -1px 2px transparent, inset 0 0 3px transparent, inset 0 -8px 16px transparent, inset 0 2px 6px rgb(0 0 0 / 0.4)",
 					},
 					primary: {
-						default: `1px 0px 0px rgba(255, 255, 255, 0.3) inset, -1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 1px 0px rgba(0, 0, 0, 0.1) inset, 0px -1px 0px ${tailwindColors.blue[400]} inset, 0 2px 4px ${withOpacity(tailwindColors.black, 45)}`,
-						hover: `1px 0px 0px rgba(255, 255, 255, 0.3) inset, -1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 1px 0px rgba(0, 0, 0, 0.1) inset, 0px -1px 0px ${tailwindColors.blue[400]} inset, 0 3px 6px ${withOpacity(tailwindColors.black, 45)}`,
-						pressed: `1px 0px 0px rgba(255, 255, 255, 0.15) inset, -1px 0px 0px rgba(255, 255, 255, 0.15) inset, 0px 1px 0px rgba(255, 255, 255, 0.4) inset, 0px -1px 0px rgba(255, 255, 255, 0.5) inset, 0px 1px 5px rgba(0, 0, 0, 0.1) inset, 0 1px 2px ${withOpacity(tailwindColors.black, 30)}`,
+						default: `inset 0 -1px 2px ${withOpacity(tailwindColors.blue[300], 60)}, inset 0 0 3px ${withOpacity(tailwindColors.blue[300], 40)}, inset 0 -6px 8px rgb(10 40 160 / 0.2), inset 0 9px 3px rgb(255 255 255 / 0.1)`,
+						hover: `inset 0 -1px 2px ${withOpacity(tailwindColors.blue[300], 60)}, inset 0 0 3px ${withOpacity(tailwindColors.blue[300], 40)}, inset 0 -6px 8px rgb(10 40 160 / 0.2), inset 0 9px 3px rgb(255 255 255 / 0.1)`,
+						pressed:
+							"inset 0 -1px 2px transparent, inset 0 0 3px transparent, inset 0 -6px 8px transparent, inset 0 1px 5px rgb(0 0 0 / 0.12)",
 					},
 					danger: {
-						default: `1px 0px 0px rgba(255, 255, 255, 0.3) inset, -1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 1px 0px rgba(0, 0, 0, 0.1) inset, 0px -1px 0px ${tailwindColors.red[400]} inset, 0 2px 4px ${withOpacity(tailwindColors.black, 45)}`,
-						hover: `1px 0px 0px rgba(255, 255, 255, 0.3) inset, -1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 1px 0px rgba(0, 0, 0, 0.1) inset, 0px -1px 0px ${tailwindColors.red[400]} inset, 0 3px 6px ${withOpacity(tailwindColors.black, 45)}`,
-						pressed: `1px 0px 0px rgba(255, 255, 255, 0.15) inset, -1px 0px 0px rgba(255, 255, 255, 0.15) inset, 0px 1px 0px rgba(255, 255, 255, 0.4) inset, 0px -1px 0px rgba(255, 255, 255, 0.5) inset, 0px 1px 5px rgba(0, 0, 0, 0.1) inset, 0 1px 2px ${withOpacity(tailwindColors.black, 30)}`,
+						default: `inset 0 -1px 2px ${withOpacity(tailwindColors.red[300], 60)}, inset 0 0 3px ${withOpacity(tailwindColors.red[300], 40)}, inset 0 -6px 8px rgb(150 0 20 / 0.2), inset 0 9px 3px rgb(255 255 255 / 0.1)`,
+						hover: `inset 0 -1px 2px ${withOpacity(tailwindColors.red[300], 60)}, inset 0 0 3px ${withOpacity(tailwindColors.red[300], 40)}, inset 0 -6px 8px rgb(150 0 20 / 0.2), inset 0 9px 3px rgb(255 255 255 / 0.1)`,
+						pressed:
+							"inset 0 -1px 2px transparent, inset 0 0 3px transparent, inset 0 -6px 8px transparent, inset 0 1px 5px rgb(0 0 0 / 0.12)",
 					},
 				},
 			},
-			overlay: `0 0 0 1px ${tailwindColors.neutral[950]}, 0 1px 2px ${withOpacity(tailwindColors.white, 13)} inset, 0 10px 20px -2px ${withOpacity(tailwindColors.black, 31)}, 0 20px 40px -4px ${withOpacity(tailwindColors.black, 19)}, 0 0 15px 2px ${withOpacity(tailwindColors.black, 13)}`,
+			overlay: `0 1px 2px ${withOpacity(tailwindColors.white, 13)} inset, 0 10px 20px -3px ${withOpacity(tailwindColors.black, 31)}, 0 20px 40px -5px ${withOpacity(tailwindColors.black, 19)}, 0 0 15px 1px ${withOpacity(tailwindColors.black, 13)}`,
 			item: {
-				highlighted: `0 1px 0 ${withOpacity(tailwindColors.white, 8)} inset, 0 1px 2px ${withOpacity(tailwindColors.black, 40)}`,
+				highlighted: "none",
 			},
 			feedback: {
 				success: { header: `0 1px 2px ${withOpacity(tailwindColors.black, 30)}` },
@@ -216,8 +249,6 @@ export const darkTheme = createTheme(themeContract, {
 				info: { header: `0 1px 2px ${withOpacity(tailwindColors.black, 30)}` },
 			},
 			surface: {
-				// Light catches the upper fold while the lower edge casts a shadow.
-				fold: `0 -1px ${withOpacity(tailwindColors.white, 8)}, 0 1px ${withOpacity(tailwindColors.black, 50)}`,
 				floating: {
 					sm: `0 6px 10px ${withOpacity(tailwindColors.black, 50)}, 0 2px 4px ${withOpacity(tailwindColors.black, 40)}`,
 					md: `0 1px 2px ${withOpacity(tailwindColors.white, 13)} inset, 0 6px 12px -2px ${withOpacity(tailwindColors.black, 40)}, 0 12px 24px -4px ${withOpacity(tailwindColors.black, 25)}`,
@@ -227,26 +258,28 @@ export const darkTheme = createTheme(themeContract, {
 			ridge: {
 				interactive: {
 					primary: {
-						default: `${tailwindColors.blue[100]} 0px 0px 1px 0px inset`,
-						hover: `${tailwindColors.blue[100]} 0px 0px 1px 0px inset`,
-						pressed: `${tailwindColors.blue[500]} 0px 0px 1px 0px inset`,
+						default: "inset 0 -4px 8px rgb(10 50 220 / 0.315), inset 0 0 5px rgb(10 50 220 / 0.27)",
+						hover: "inset 0 -4px 8px rgb(10 50 220 / 0.21), inset 0 0 5px rgb(10 50 220 / 0.18)",
+						pressed: "inset 0 1px 3px rgb(0 0 0 / 0.3), inset 0 0 6px rgb(0 0 0 / 0.12)",
 					},
 					neutral: {
-						default: `0 1px 0 ${withLighten(tailwindColors.neutral[600], 15)} inset, 0 -1px 1px ${withOpacity(tailwindColors.black, 31)} inset, 0 1px 2px ${withOpacity(tailwindColors.black, 31)}`,
-						hover: `0 1px 0 ${withLighten(tailwindColors.neutral[700], 9)} inset, 0 -1px 1px ${withOpacity(tailwindColors.black, 31)} inset, 0 2px 3px ${withOpacity(tailwindColors.black, 31)}`,
-						pressed: `0 1px 1px ${withOpacity(tailwindColors.white, 8)}, 0 2px 4px ${withOpacity(tailwindColors.black, 50)} inset`,
+						default:
+							"inset 0 -4px 8px rgb(0 0 0 / 0.21), inset 0 0 5px rgb(0 0 0 / 0.18), inset 0 -1px 1px rgb(0 0 0 / 0.25)",
+						hover:
+							"inset 0 -4px 8px rgb(0 0 0 / 0.126), inset 0 0 5px rgb(0 0 0 / 0.108), inset 0 -1px 1px rgb(0 0 0 / 0.25)",
+						pressed: "inset 0 1px 3px rgb(0 0 0 / 0.45), inset 0 0 6px rgb(0 0 0 / 0.18)",
 					},
 				},
 				surface: {
-					default: `0 0 0 1px ${tailwindColors.neutral[950]}, 0 1px 2px ${withOpacity(tailwindColors.white, 13)} inset, 0 2px 4px ${withOpacity(tailwindColors.black, 31)}`,
+					default: `0 1px 2px ${withOpacity(tailwindColors.white, 13)} inset, 0 2px 4px -1px ${withOpacity(tailwindColors.black, 31)}`,
 				},
 			},
 			well: {
 				interactive: {
 					neutral: {
-						default: `0 1px 2px ${withOpacity(tailwindColors.black, 20)} inset, 0 1px 2px ${withOpacity(tailwindColors.black, 15)}`,
-						hover: `0 1px 2px ${withOpacity(tailwindColors.black, 20)} inset, 0 1px 2px ${withOpacity(tailwindColors.black, 15)}`,
-						pressed: `0 1px 2px ${withOpacity(tailwindColors.black, 25)} inset, 0 1px 2px ${withOpacity(tailwindColors.black, 15)}`,
+						default: "inset 0 1px 3px rgb(0 0 0 / 0.5), inset 0 0 6px rgb(0 0 0 / 0.2)",
+						hover: "inset 0 1px 3px rgb(0 0 0 / 0.5), inset 0 0 6px rgb(0 0 0 / 0.2)",
+						pressed: "inset 0 1px 3px rgb(0 0 0 / 0.5), inset 0 0 6px rgb(0 0 0 / 0.2)",
 					},
 				},
 			},

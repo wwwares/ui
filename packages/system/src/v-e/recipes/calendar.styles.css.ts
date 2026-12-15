@@ -4,16 +4,19 @@ import { selectors } from "../selectors";
 
 const containerStyles = style({
 	background: themeContract.semantic.bg.surface.floating,
+	border: `1px solid ${themeContract.semantic.borders.surface.ring}`,
 	boxShadow: themeContract.semantic.shadows.overlay,
 	borderRadius: themeContract.radii.md,
 	width: "fit-content",
 });
 
+const innerRadius = `calc(${themeContract.radii.md} - 1px)`;
+
 const headerStyles = style({
 	display: "flex",
 	alignItems: "center",
 	background: themeContract.semantic.bg.fill.chrome,
-	borderRadius: `${themeContract.radii.md} ${themeContract.radii.md} 0 0`,
+	borderRadius: `${innerRadius} ${innerRadius} 0 0`,
 	padding: themeContract.spacing[1],
 	fontWeight: "bold",
 	fontSize: "16px",

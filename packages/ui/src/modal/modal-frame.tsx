@@ -46,7 +46,9 @@ function ModalFrame(props: ModalFrameProps & { header?: ReactNode }) {
 						</div>
 					)}
 
-					<div className={modalStyles.contentStyles}>{children(renderProps)}</div>
+					<div className={modalStyles.foldStyles}>
+						<div className={modalStyles.contentStyles}>{children(renderProps)}</div>
+					</div>
 					{hasFooter && (
 						<div className={modalStyles.footerStyles}>
 							{footer}

@@ -1,12 +1,11 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { group, is, selectors } from "../selectors";
-import { edge, ringOnly } from "./_edge";
+import { edge, innerEdge, ringOnly } from "./_edge";
 
-// Every visual state reads the RAC <Radio> root (the `.group`) through its
-// data attributes — no recipe variants or render-prop re-renders needed.
+// Reading state from the `.group` root's data attributes avoids re-rendering the radio.
 export const radioCircleStyles = style({
-	// transition only the edge visuals
+	// A transition on `all` would animate the dotted focus outline too.
 	transition:
 		"box-shadow 150ms cubic-bezier(0.075, 0.82, 0.165, 1), border-color 150ms cubic-bezier(0.075, 0.82, 0.165, 1), background-color 150ms cubic-bezier(0.075, 0.82, 0.165, 1)",
 	top: 0,
@@ -34,9 +33,10 @@ export const radioCircleStyles = style({
 		opacity: 0,
 	},
 
+	"::after": innerEdge(themeContract.radii.full),
+
 	selectors: {
-		// source order = precedence (equal-specificity ties): selected beats the
-		// neutral states, and the two-state combos below beat plain selected.
+		// Each rule here overrides the ones above it.
 		[selectors.groupHover]: edge("ridge", "neutral", "hover"),
 		[selectors.groupPressed]: edge("ridge", "neutral", "pressed"),
 

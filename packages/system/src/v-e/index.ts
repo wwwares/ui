@@ -10,6 +10,7 @@ export { checkIconStyles } from "./recipes/checkbox.styles.css";
 export { dateFieldStyles } from "./recipes/date-field.styles.css";
 export { type DrawerVariants, drawerStyles } from "./recipes/drawer.styles.css";
 export { filterButtonStyles } from "./recipes/filter-button.styles.css";
+export { keycode } from "./recipes/keycode.styles.css";
 export { labelTextStyles } from "./recipes/label.styles.css";
 export { type ModalBodyVariants, modalStyles } from "./recipes/modal.styles.css";
 export { popoverStyles } from "./recipes/popover.styles.css";

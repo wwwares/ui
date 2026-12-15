@@ -6,6 +6,7 @@ export const cardRecipe = recipe({
 		display: "flex",
 		position: "relative",
 		borderRadius: vars.radii.lg,
+		border: `1px solid ${vars.semantic.borders.surface.ring}`,
 		padding: `${vars.spacing[4]} ${vars.spacing[6]}`,
 		color: vars.semantic.text.default,
 		backgroundColor: vars.semantic.bg.surface.card,

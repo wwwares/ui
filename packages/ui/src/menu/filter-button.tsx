@@ -1,6 +1,6 @@
 import { IconCheck, IconCirclePlus, IconCircleX } from "@tabler/icons-react";
 import { filterButtonStyles, popoverStyles } from "@wwwares/ui-system";
-import clsx from "clsx";
+import { clsx } from "clsx";
 import { useMemo, useRef, useState } from "react";
 import {
 	Dialog,
@@ -110,7 +110,7 @@ function FilterButton({
 			>
 				<Dialog className={popoverStyles.popover} aria-label={`${label} options`}>
 					<ListBox
-						className={popoverStyles.list}
+						className={clsx(popoverStyles.list, popoverStyles.raised)}
 						selectionMode="multiple"
 						selectedKeys={staged}
 						onSelectionChange={(keys) => setStaged(toSet(keys, items))}
@@ -126,8 +126,8 @@ function FilterButton({
 							>
 								{({ isSelected }) => (
 									<>
-										<span className={clsx(s.filterCheck, isSelected && s.filterCheckChecked)}>
-											{isSelected && <IconCheck size={12} className={s.filterCheckIcon} />}
+										<span className={popoverStyles.tick}>
+											{isSelected && <IconCheck size={14} stroke={3} />}
 										</span>
 										{item.icon && <span>{item.icon}</span>}
 										{item.content}
@@ -137,8 +137,7 @@ function FilterButton({
 						)}
 					</ListBox>
 
-					<div className={popoverStyles.divider({ orientation: "horizontal" })} />
-					<div className={s.filterFooter}>
+					<div className={clsx(popoverStyles.tray, s.filterFooter)}>
 						<Button intent="primary" onPress={apply}>
 							Apply
 						</Button>

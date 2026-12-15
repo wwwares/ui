@@ -2,10 +2,11 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { themeContract } from "../contract.css";
 import { selectors } from "../selectors";
-import { edge } from "./_edge";
+import { edge, innerEdge } from "./_edge";
 
 const filterButton = recipe({
 	base: {
+		position: "relative",
 		height: "28px",
 		display: "inline-flex",
 		alignItems: "center",
@@ -18,9 +19,12 @@ const filterButton = recipe({
 		borderRadius: themeContract.radii.md,
 		fontWeight: "400",
 		lineHeight: 1,
+		color: themeContract.semantic.text.default,
 		cursor: "pointer",
 		...edge("filter", "neutral", "default"),
 		transition: "all 80ms cubic-bezier(0.075, 0.82, 0.165, 1)",
+
+		"::before": innerEdge(themeContract.radii.md),
 
 		selectors: {
 			[selectors.hover]: edge("filter", "neutral", "hover"),
@@ -89,33 +93,8 @@ const filterButtonValue = style({
 	opacity: 0.7,
 });
 
-const filterCheck = style({
-	width: "16px",
-	height: "16px",
-	flexShrink: 0,
-	borderRadius: themeContract.radii.sm,
-	display: "flex",
-	alignItems: "center",
-	justifyContent: "center",
-	color: themeContract.colors.white,
-	...edge("ridge", "neutral", "default"),
-});
-
-const filterCheckChecked = style({
-	...edge("ridge", "primary", "default"),
-});
-
-const filterCheckIcon = style({
-	display: "flex",
-});
-
 const filterFooter = style({
-	display: "flex",
-	justifyContent: "flex-end",
-	gap: themeContract.spacing[1],
-	paddingTop: themeContract.spacing[1],
-	marginTop: themeContract.spacing[1],
-	// borderTop: `1px solid ${themeContract.semantic.borders.surface.divider}`,
+	alignItems: "flex-end",
 });
 
 export const filterButtonStyles = {
@@ -124,8 +103,5 @@ export const filterButtonStyles = {
 	filterButtonClear,
 	filterButtonLabel,
 	filterButtonValue,
-	filterCheck,
-	filterCheckChecked,
-	filterCheckIcon,
 	filterFooter,
 };

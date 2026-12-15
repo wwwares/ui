@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { selectors } from "../selectors";
-import { edge, ringOnly } from "./_edge";
+import { edge, innerEdge, ringOnly } from "./_edge";
 
 const selectBackdrop = style({
 	position: "absolute",
@@ -13,6 +13,8 @@ const selectBackdrop = style({
 	borderRadius: themeContract.radii.sm,
 	transition: "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
 	...edge("ridge", "neutral", "default"),
+
+	"::before": innerEdge(themeContract.radii.sm),
 
 	selectors: {
 		[selectors.peerHover]: edge("ridge", "neutral", "hover"),

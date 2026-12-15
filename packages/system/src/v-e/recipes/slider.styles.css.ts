@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { is, selectors } from "../selectors";
-import { edge } from "./_edge";
+import { edge, innerEdge } from "./_edge";
 
 export const sliderContainer = style({
 	width: "100%",
@@ -31,10 +31,10 @@ export const sliderTrackFill = style({
 	display: "flex",
 	justifyContent: "flex-end",
 
+	"::before": innerEdge(themeContract.radii.sm),
+
 	selectors: {
-		// state lives on the `.group` container (slider.tsx): the fill itself is an
-		// empty sibling of the RAC track/thumb, so `&:focus-within` could never match
-		// and self-hover only covered the filled portion of the control.
+		// Hover and focus come from the `.group` container. The fill doesn't contain the track or thumb.
 		[selectors.groupHover]: edge("ridge", "neutral", "hover"),
 		[selectors.groupFocusWithin]: edge("ridge", "neutral", "hover"),
 	},

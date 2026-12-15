@@ -1,10 +1,9 @@
 import { vars } from "../utils";
+import { currentInnerEdge } from "./_inner-edge.css";
 
 type State = "default" | "hover" | "pressed";
 
-// Per-family intent maps. These keep `edge()` honest: well only has neutral,
-// ridge has neutral|primary, raised has neutral|primary|danger, and filter
-// reads ridge tokens so it carries the same intents ridge does.
+// Each family only accepts the intents its tokens define.
 type IntentByFamily = {
 	well: "neutral";
 	ridge: "neutral" | "primary";
@@ -22,38 +21,71 @@ const EDGE = {
 	filter: { borderStyle: "dashed" }, // tag, filter-button
 } as const;
 
-// `filter` reads ridge tokens but renders a real dashed border; others map 1:1 to their tree.
-const tokenFamily = (f: Family): "well" | "ridge" | "raised" => (f === "filter" ? "ridge" : f);
+type States = Record<State, string>;
+type Tokens<Intent extends string> = {
+	bg: Record<Intent, States>;
+	borders: Record<Intent, States & { innerEdge?: States }>;
+	shadows: Record<Intent, States>;
+};
 
-/**
- * Compose a family/intent/state into a single surface object: background, a real
- * `1px <style>` border, and the family shadow.
- */
+const { semantic } = vars;
+
+const ridge = {
+	bg: semantic.bg.ridge.interactive,
+	borders: semantic.borders.ridge.interactive,
+	shadows: semantic.shadows.ridge.interactive,
+};
+
+// `filter` uses the ridge tokens.
+const TOKENS: { [F in Family]: Tokens<IntentByFamily[F]> } = {
+	well: {
+		bg: semantic.bg.well.interactive,
+		borders: semantic.borders.well.interactive,
+		shadows: semantic.shadows.well.interactive,
+	},
+	ridge,
+	raised: {
+		bg: semantic.bg.raised.interactive,
+		borders: semantic.borders.raised.interactive,
+		shadows: semantic.shadows.raised.interactive,
+	},
+	filter: ridge,
+};
+
+/** Gives a control its fill, border and shadow for one state. */
 export function edge<F extends Family>(
 	family: F,
 	intent: IntentByFamily[F],
 	state: State,
-	opts?: { borderStyle?: "solid" | "dashed" }, // override (selected tag → solid)
+	opts?: { borderStyle?: "solid" | "dashed" }, // The selected tag uses a solid border.
 ) {
-	const tf = tokenFamily(family);
-	const color = vars.semantic.borders[tf].interactive[intent][state];
-	const shadow = vars.semantic.shadows[tf].interactive[intent][state];
-	const bg = vars.semantic.bg[tf].interactive[intent][state];
+	const { bg, borders, shadows } = TOKENS[family];
+	const border = borders[intent];
 	const borderStyle = opts?.borderStyle ?? EDGE[family].borderStyle;
 
 	return {
-		background: bg,
-		border: `1px ${borderStyle} ${color}`,
-		boxShadow: shadow,
+		vars: { [currentInnerEdge]: border.innerEdge?.[state] ?? "transparent" },
+		background: bg[intent][state],
+		border: `1px ${borderStyle} ${border[state]}`,
+		boxShadow: shadows[intent][state],
 	};
 }
 
-/**
- * Border/shadow only — for states that intentionally hold the background constant
- * (focus rings on select/slider). Thin wrapper over `edge()`, so there is one
- * composition path and `ringOnly` never drifts from `edge`.
- */
+/** Some states keep the resting background, e.g. a focused select. */
 export function ringOnly<F extends RingFamily>(family: F, intent: IntentByFamily[F], state: State) {
-	const { border, boxShadow } = edge(family, intent, state);
-	return { border, boxShadow };
+	const { background: _background, ...ring } = edge(family, intent, state);
+	return ring;
 }
+
+/** Firefox draws crisp box-shadow lines at uneven thickness. */
+export const innerEdge = (controlRadius: string, duration = "150ms") =>
+	({
+		content: "",
+		position: "absolute",
+		inset: 0,
+		border: "1px solid",
+		borderColor: currentInnerEdge,
+		borderRadius: `calc(${controlRadius} - 1px)`,
+		pointerEvents: "none",
+		transition: `border-color ${duration} cubic-bezier(0.075, 0.82, 0.165, 1)`,
+	}) as const;

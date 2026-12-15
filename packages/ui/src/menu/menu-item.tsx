@@ -1,3 +1,4 @@
+import { IconCheck } from "@tabler/icons-react";
 import {
 	type Key,
 	MenuItem as RACMenuItem,
@@ -5,6 +6,7 @@ import {
 } from "react-aria-components";
 import { popoverStyles } from "@wwwares/ui-system";
 import type { ReactNode } from "react";
+import { Keycode, type KeyName } from "../keycode";
 
 interface MenuItemType {
 	content: string;
@@ -12,7 +14,7 @@ interface MenuItemType {
 	isDisabled?: RACMenuItemProps["isDisabled"];
 	onAction?: RACMenuItemProps["onAction"];
 	id: Key;
-	keyCode?: string;
+	keyCode?: KeyName[];
 }
 
 interface MenuItemProps extends RACMenuItemProps {
@@ -24,13 +26,24 @@ function MenuItem(props: MenuItemProps) {
 
 	return (
 		<RACMenuItem
+			id={item.id}
+			textValue={item.content}
 			className={popoverStyles.item}
 			isDisabled={item.isDisabled}
 			onAction={item.onAction}
 		>
-			{item.icon && <span>{item.icon}</span>}
-			{item.content}
-			<span className={popoverStyles.keycode}>{item?.keyCode}</span>
+			{({ isSelected, selectionMode }) => (
+				<>
+					{selectionMode !== "none" && (
+						<span className={popoverStyles.tick}>
+							{isSelected && <IconCheck size={14} stroke={3} />}
+						</span>
+					)}
+					{item.icon && <span>{item.icon}</span>}
+					{item.content}
+					{item.keyCode && <Keycode keys={item.keyCode} />}
+				</>
+			)}
 		</RACMenuItem>
 	);
 }

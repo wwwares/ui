@@ -62,7 +62,19 @@ export const headerStyles = style({
 	alignItems: "center",
 });
 
+// The content's top and bottom borders are already the divider lines.
+export const foldStyles = style({
+	display: "flex",
+	flexDirection: "column",
+	flex: "1 1 auto",
+	minHeight: 0,
+	borderBlock: "1px solid",
+	borderColor: themeContract.semantic.borders.surface.fold,
+	borderRadius: themeContract.radii.md,
+});
+
 export const contentStyles = style({
+	position: "relative",
 	display: "flex",
 	flexDirection: "column",
 	flex: "1 1 auto",
@@ -71,7 +83,7 @@ export const contentStyles = style({
 	gap: themeContract.spacing[8],
 	paddingLeft: themeContract.spacing[3],
 	paddingRight: themeContract.spacing[3],
-	paddingBottom: themeContract.spacing[7], // 3.5 * 2? approximated from original
+	paddingBottom: themeContract.spacing[7],
 	paddingTop: themeContract.spacing[8],
 	borderTopRightRadius: themeContract.radii.md,
 	borderTopLeftRadius: themeContract.radii.md,
@@ -80,10 +92,6 @@ export const contentStyles = style({
 	borderBottomRightRadius: themeContract.radii.md,
 	borderBottomLeftRadius: themeContract.radii.md,
 	background: themeContract.semantic.bg.surface.modal,
-	// Give top and bottom of content some depth that blends in to the header and footer folds
-	position: "relative",
-	zIndex: 1,
-	boxShadow: themeContract.semantic.shadows.surface.fold,
 });
 
 export const contentBackgroundBlend = style({
@@ -106,6 +114,7 @@ export const footerStyles = style({
 });
 
 export const markerStyles = style({
+	position: "relative",
 	marginLeft: `calc(-1 * ${themeContract.spacing[3]})`,
 	marginRight: `calc(-1 * ${themeContract.spacing[3]})`,
 	paddingLeft: themeContract.spacing[3],
@@ -114,10 +123,17 @@ export const markerStyles = style({
 	fontSize: "14px", // sm
 	background: themeContract.semantic.bg.fill.band,
 	color: themeContract.semantic.text.default,
-	borderBottom: `1px solid ${themeContract.semantic.borders.surface.divider}`,
-	// Swap color of top border and box shadow to match the bottom border style => dark line -> light line
-	borderTop: `1px solid ${themeContract.semantic.borders.surface.highlight}`,
-	boxShadow: `0 1px 0 0 ${themeContract.semantic.borders.surface.highlight}, 0 -1px 0 0 ${themeContract.semantic.borders.surface.divider}`,
+	// A dark line above a light line makes each edge look recessed.
+	borderTop: `1px solid ${themeContract.semantic.borders.surface.divider}`,
+	borderBottom: `1px solid ${themeContract.semantic.borders.surface.highlight}`,
+	"::before": {
+		content: "",
+		position: "absolute",
+		inset: 0,
+		borderTop: `1px solid ${themeContract.semantic.borders.surface.highlight}`,
+		borderBottom: `1px solid ${themeContract.semantic.borders.surface.divider}`,
+		pointerEvents: "none",
+	},
 });
 
 export const modalStyles = {
@@ -125,6 +141,7 @@ export const modalStyles = {
 	bodyRecipe,
 	frameStyles,
 	headerStyles,
+	foldStyles,
 	contentStyles,
 	footerStyles,
 	markerStyles,

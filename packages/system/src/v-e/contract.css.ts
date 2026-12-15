@@ -408,10 +408,7 @@ export const themeContract = createThemeContract({
 				stripe: "",
 			},
 			overlay: "",
-			/**
-			 * Planes named by role. Each theme orders them independently, so a
-			 * light-mode nav can recess below the page while the dark-mode nav rises to card level.
-			 */
+			/** Each theme decides which of these are lighter or darker, e.g. the nav is darker than the page in light mode and lighter in dark mode. */
 			surface: {
 				/** App background */
 				page: "",
@@ -424,10 +421,7 @@ export const themeContract = createThemeContract({
 				/** Modal content */
 				modal: "",
 			},
-			/**
-			 * Solid fills for structure within a known surface, named by role.
-			 * `hover` and `pressed` are translucent so they read on whatever they sit over.
-			 */
+			/** `hover` and `pressed` are translucent, which keeps them visible on any surface. */
 			fill: {
 				/** Header and footer of modals and calendars */
 				chrome: "",
@@ -449,14 +443,18 @@ export const themeContract = createThemeContract({
 				divider: "",
 				ring: "",
 				highlight: "",
+				/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
+				fold: "",
 			},
 			item: {
 				highlighted: "",
+				/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
+				innerEdge: "",
 			},
 			feedback: {
 				success: {
 					default: "",
-					/** Top edge that catches light */
+					/** Color of the alert's top border */
 					highlight: "",
 				},
 				error: {
@@ -478,16 +476,32 @@ export const themeContract = createThemeContract({
 						default: "",
 						hover: "",
 						pressed: "",
+						/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
+						innerEdge: {
+							default: "",
+							hover: "",
+							pressed: "",
+						},
 					},
 					primary: {
 						default: "",
 						hover: "",
 						pressed: "",
+						innerEdge: {
+							default: "",
+							hover: "",
+							pressed: "",
+						},
 					},
 					danger: {
 						default: "",
 						hover: "",
 						pressed: "",
+						innerEdge: {
+							default: "",
+							hover: "",
+							pressed: "",
+						},
 					},
 				},
 			},
@@ -497,11 +511,21 @@ export const themeContract = createThemeContract({
 						default: "",
 						hover: "",
 						pressed: "",
+						innerEdge: {
+							default: "",
+							hover: "",
+							pressed: "",
+						},
 					},
 					primary: {
 						default: "",
 						hover: "",
 						pressed: "",
+						innerEdge: {
+							default: "",
+							hover: "",
+							pressed: "",
+						},
 					},
 				},
 			},
@@ -515,6 +539,7 @@ export const themeContract = createThemeContract({
 				},
 			},
 		},
+		/** Firefox draws crisp 1px shadow lines at uneven thickness. */
 		shadows: {
 			raised: {
 				interactive: {
@@ -554,7 +579,6 @@ export const themeContract = createThemeContract({
 				},
 			},
 			surface: {
-				fold: "",
 				floating: {
 					sm: "",
 					md: "",
