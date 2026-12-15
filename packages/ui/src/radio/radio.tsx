@@ -6,7 +6,7 @@ import {
 } from "react-aria-components";
 import { Label } from "../label";
 import { styled } from "../styled";
-import { labelTextStyles, radioCircleStyles } from "@wwwares/ui-system";
+import { labelTextStyles, radioCircleStyles, radioDotStyles } from "@wwwares/ui-system";
 
 const Box = styled("div");
 
@@ -38,7 +38,11 @@ const Radio = (props: RadioProps) => {
 		// visual state of the circle in CSS (see radio.styles.css.ts).
 		<RACRadio {...rest} className="group">
 			<Box css={{ display: "flex", gap: "$2", alignItems: "end" }}>
-				<Box className={radioCircleStyles} />
+				<Box className={radioCircleStyles}>
+					<svg viewBox="0 0 18 18" className={radioDotStyles} aria-hidden>
+						<circle cx="9" cy="9" r="4" fill="currentColor" />
+					</svg>
+				</Box>
 				<span className={labelTextStyles}>{label}</span>
 			</Box>
 		</RACRadio>

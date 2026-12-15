@@ -10,7 +10,7 @@ export const checkIconStyles = style({
 	display: "flex",
 	justifyContent: "center",
 	alignItems: "center",
-	color: "black",
+	color: themeContract.colors.white,
 	height: "20px",
 	width: "20px",
 	flexShrink: 0,
@@ -22,27 +22,12 @@ export const checkIconStyles = style({
 
 	"::before": innerEdge(themeContract.radii.sm),
 
-	"::after": {
-		position: "absolute",
-		top: "3px",
-		content: "''",
-		display: "flex",
-		transform: "rotate(-45deg) scale(.7)",
-		height: "8px",
-		width: "16px",
-		borderBottom: "white solid 4px",
-		borderLeft: "white solid 4px",
-		opacity: 0,
-		cursor: "inherit",
-	},
-
 	selectors: {
 		// Each rule here overrides the ones above it.
 		[selectors.groupHover]: edge("ridge", "neutral", "hover"),
 		[selectors.groupPressed]: edge("ridge", "neutral", "pressed"),
 
 		[selectors.groupSelected]: edge("ridge", "primary", "default"),
-		[`${selectors.groupSelected}::after`]: { opacity: 1 },
 		[group(is.selected, is.hover)]: edge("ridge", "primary", "hover"),
 		[group(is.selected, is.pressed)]: ringOnly("ridge", "primary", "pressed"),
 
@@ -54,5 +39,12 @@ export const checkIconStyles = style({
 			opacity: 0.5,
 			cursor: "not-allowed",
 		},
+	},
+});
+
+export const checkMarkStyles = style({
+	opacity: 0,
+	selectors: {
+		[selectors.groupSelected]: { opacity: 1 },
 	},
 });

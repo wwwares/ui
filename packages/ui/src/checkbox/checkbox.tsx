@@ -4,7 +4,8 @@ import {
 } from "react-aria-components";
 import { styled } from "../styled";
 import { Label } from "../label";
-import { checkIconStyles } from "@wwwares/ui-system";
+import { IconCheck } from "@tabler/icons-react";
+import { checkIconStyles, checkMarkStyles } from "@wwwares/ui-system";
 
 const CheckIcon = styled("div");
 
@@ -21,7 +22,9 @@ const Checkbox = (props: CheckboxProps) => {
 			<Label isRequired={isRequired} content={label} labelPosition="beside">
 				{/* the <input /> is hidden and CheckIcon takes its place; hover/press
 				    react to the whole label because the state lives on the group */}
-				<CheckIcon className={checkIconStyles} />
+				<CheckIcon className={checkIconStyles}>
+					<IconCheck size={14} stroke={3} className={checkMarkStyles} />
+				</CheckIcon>
 			</Label>
 		</RACCheckbox>
 	);
