@@ -1,5 +1,13 @@
 # @wwwares/ui-system
 
+## 0.9.0
+
+### Minor Changes
+
+- 67b0aed: - add grid list
+  - `popoverStyles.list`, `item` and `tick` are now in `listStyles`
+  - a clicked menu or filter row no longer stays highlighted after the pointer leaves
+
 ## 0.8.1
 
 ### Patch Changes
