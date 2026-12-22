@@ -1,5 +1,24 @@
 # @wwwares/ui-react
 
+## 0.8.0
+
+### Minor Changes
+
+- 83861bb: - add control group, divider and keycode
+  - fields can have a description and an error message (not select yet)
+  - field labels can go beside the control
+  - invalid text and date fields turn red
+  - required text fields now block the form from submitting
+  - segmented control can have a label
+  - menu shortcuts are a list of keys instead of text
+  - fix radio and checkbox icons
+  - restyle buttons, menus and the filter button
+
+### Patch Changes
+
+- Updated dependencies [83861bb]
+  - @wwwares/ui-system@0.8.0
+
 ## 0.7.3
 
 ### Patch Changes
