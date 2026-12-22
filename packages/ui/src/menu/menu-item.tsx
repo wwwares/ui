@@ -4,7 +4,7 @@ import {
 	MenuItem as RACMenuItem,
 	type MenuItemProps as RACMenuItemProps,
 } from "react-aria-components";
-import { popoverStyles } from "@wwwares/ui-system";
+import { listStyles } from "@wwwares/ui-system";
 import type { ReactNode } from "react";
 import { Keycode, type KeyName } from "../keycode";
 
@@ -28,14 +28,14 @@ function MenuItem(props: MenuItemProps) {
 		<RACMenuItem
 			id={item.id}
 			textValue={item.content}
-			className={popoverStyles.item}
+			className={listStyles.item}
 			isDisabled={item.isDisabled}
 			onAction={item.onAction}
 		>
 			{({ isSelected, selectionMode }) => (
 				<>
 					{selectionMode !== "none" && (
-						<span className={popoverStyles.tick}>
+						<span className={listStyles.tick}>
 							{isSelected && <IconCheck size={14} stroke={3} />}
 						</span>
 					)}

@@ -9,6 +9,7 @@ export * from "./date-picker";
 export * from "./divider";
 export * from "./drawer";
 export * from "./flex";
+export * from "./grid-list";
 export * from "./keycode";
 export * from "./menu";
 export * from "./modal";

@@ -17,7 +17,8 @@
 - Every selected control uses the `ridge.primary` tokens.
 - Menu and listbox rows use the `item` tokens.
 - Keycodes are translucent, which lets one style work on every surface and in both themes.
-- The menu and the filter button share `popoverStyles` for the surface, rows, tick, `raised` and `tray`.
+- The menu and the filter button share `popoverStyles` for the surface, `raised` and `tray`.
+- The menu, the filter button and the grid list share `listStyles` for the rows and the tick.
 - A menu's `tray` uses the same tokens as the modal's header and footer. Its `raised` part uses the same tokens as the modal's content.
 - Firefox blurs thin lines drawn with box-shadow. Draw them as real borders or with a pseudo-element.
 

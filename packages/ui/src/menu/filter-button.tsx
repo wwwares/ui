@@ -1,5 +1,5 @@
 import { IconCheck, IconCirclePlus, IconCircleX } from "@tabler/icons-react";
-import { filterButtonStyles, popoverStyles } from "@wwwares/ui-system";
+import { filterButtonStyles, listStyles, popoverStyles } from "@wwwares/ui-system";
 import { clsx } from "clsx";
 import { useMemo, useRef, useState } from "react";
 import {
@@ -111,7 +111,7 @@ function FilterButton({
 			>
 				<Dialog className={popoverStyles.popover} aria-label={`${label} options`}>
 					<ListBox
-						className={clsx(popoverStyles.list, popoverStyles.raised)}
+						className={clsx(listStyles.list, popoverStyles.raised)}
 						selectionMode="multiple"
 						selectedKeys={staged}
 						onSelectionChange={(keys) => setStaged(toSet(keys, items))}
@@ -123,11 +123,11 @@ function FilterButton({
 								id={item.id}
 								textValue={item.content}
 								isDisabled={item.isDisabled}
-								className={popoverStyles.item}
+								className={listStyles.item}
 							>
 								{({ isSelected }) => (
 									<>
-										<span className={popoverStyles.tick}>
+										<span className={listStyles.tick}>
 											{isSelected && <IconCheck size={14} stroke={3} />}
 										</span>
 										{item.icon && <span>{item.icon}</span>}

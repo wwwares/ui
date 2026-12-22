@@ -10,7 +10,7 @@ import {
 import { type ReactNode, useContext } from "react";
 import { Button } from "../button";
 import { MenuItem, type MenuItemType } from "./menu-item";
-import { popoverStyles } from "@wwwares/ui-system";
+import { listStyles, popoverStyles } from "@wwwares/ui-system";
 
 type TrayRender = (renderProps: { close(): void }) => ReactNode;
 type MenuTray = { items: MenuItemType[] } | TrayRender;
@@ -39,7 +39,7 @@ function MenuButton<T extends object>({ label, items, tray, ...props }: MenuButt
 		<MenuTrigger {...props}>
 			<Button>{label}</Button>
 			<Popover className={popoverStyles.popover}>
-				<Menu {...props} className={popoverStyles.list}>
+				<Menu {...props} className={listStyles.list}>
 					{/*Render a section if there is a tray (second section)*/}
 					{tray ? (
 						<MenuSection className={popoverStyles.raised}>

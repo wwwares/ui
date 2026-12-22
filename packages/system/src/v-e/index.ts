@@ -15,6 +15,7 @@ export { fieldStyles } from "./recipes/field.styles.css";
 export { filterButtonStyles } from "./recipes/filter-button.styles.css";
 export { keycode } from "./recipes/keycode.styles.css";
 export { labelStyles, labelTextStyles } from "./recipes/label.styles.css";
+export { listStyles } from "./recipes/list.styles.css";
 export { type ModalBodyVariants, modalStyles } from "./recipes/modal.styles.css";
 export { popoverStyles } from "./recipes/popover.styles.css";
 export { radioCircleStyles, radioDotStyles } from "./recipes/radio.styles.css";
