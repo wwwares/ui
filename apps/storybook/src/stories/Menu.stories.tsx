@@ -66,7 +66,12 @@ export const Selection: Story = {
 
 // Every item shape at once, with and without each kind of tray.
 const everything: MenuItemType[] = [
-	{ id: "sidebar", content: "Show sidebar", icon: <IconLayoutSidebar size={16} />, keyCode: ["cmd", "S"] },
+	{
+		id: "sidebar",
+		content: "Show sidebar",
+		icon: <IconLayoutSidebar size={16} />,
+		keyCode: ["cmd", "S"],
+	},
 	{ id: "toolbar", content: "Show toolbar", icon: <IconLayoutNavbar size={16} /> },
 	{ id: "grid", content: "Show grid", icon: <IconLayoutGrid size={16} />, keyCode: ["cmd", "G"] },
 	{ id: "status", content: "Show status bar" },
@@ -98,7 +103,12 @@ export const TrayContent: Story = {
 };
 
 const everythingInTray: MenuItemType[] = [
-	{ id: "fullscreen", content: "Full screen", icon: <IconMaximize size={16} />, keyCode: ["ctrl", "cmd", "F"] },
+	{
+		id: "fullscreen",
+		content: "Full screen",
+		icon: <IconMaximize size={16} />,
+		keyCode: ["ctrl", "cmd", "F"],
+	},
 	{ id: "actual", content: "Actual size", keyCode: ["cmd", "0"] },
 	{ id: "customize", content: "Customize toolbar…", isDisabled: true },
 ];

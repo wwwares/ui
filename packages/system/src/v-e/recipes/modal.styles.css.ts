@@ -113,27 +113,20 @@ export const footerStyles = style({
 	borderBottomRightRadius: themeContract.radii.lg,
 });
 
+// The band spans the content's full width, past its padding.
 export const markerStyles = style({
-	position: "relative",
 	marginLeft: `calc(-1 * ${themeContract.spacing[3]})`,
 	marginRight: `calc(-1 * ${themeContract.spacing[3]})`,
-	paddingLeft: themeContract.spacing[3],
-	paddingTop: themeContract.spacing[2],
-	paddingBottom: themeContract.spacing[2],
 	fontSize: "14px", // sm
 	background: themeContract.semantic.bg.fill.band,
 	color: themeContract.semantic.text.default,
-	// A dark line above a light line makes each edge look recessed.
-	borderTop: `1px solid ${themeContract.semantic.borders.surface.divider}`,
-	borderBottom: `1px solid ${themeContract.semantic.borders.surface.highlight}`,
-	"::before": {
-		content: "",
-		position: "absolute",
-		inset: 0,
-		borderTop: `1px solid ${themeContract.semantic.borders.surface.highlight}`,
-		borderBottom: `1px solid ${themeContract.semantic.borders.surface.divider}`,
-		pointerEvents: "none",
-	},
+});
+
+export const markerLabelStyles = style({
+	display: "block",
+	paddingLeft: themeContract.spacing[3],
+	paddingTop: themeContract.spacing[2],
+	paddingBottom: themeContract.spacing[2],
 });
 
 export const modalStyles = {
@@ -145,6 +138,7 @@ export const modalStyles = {
 	contentStyles,
 	footerStyles,
 	markerStyles,
+	markerLabelStyles,
 	contentBackgroundBlend,
 };
 export type ModalBodyVariants = RecipeVariants<typeof bodyRecipe>;

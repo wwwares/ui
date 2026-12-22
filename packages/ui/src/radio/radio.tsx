@@ -1,34 +1,59 @@
+import clsx from "clsx";
 import {
 	type RadioProps as RACRadioProps,
 	Radio as RACRadio,
 	RadioGroup as RACRadioGroup,
 	type RadioGroupProps as RACRadioGroupProps,
 } from "react-aria-components";
-import { Label } from "../label";
+import type { ReactNode } from "react";
+import { Field, type FieldLayoutProps, type FieldTextProps } from "../field";
 import { styled } from "../styled";
-import { labelTextStyles, radioCircleStyles, radioDotStyles } from "@wwwares/ui-system";
+import {
+	fieldStyles,
+	labelTextStyles,
+	radioCircleStyles,
+	radioDotStyles,
+} from "@wwwares/ui-system";
 
 const Box = styled("div");
 
-type RadioGroupProps = RACRadioGroupProps & { label: string };
-const RadioGroup = (props: RadioGroupProps) => {
-	const { children, label, isRequired, ...rest } = props;
+type RadioGroupProps = Omit<RACRadioGroupProps, "children" | "className"> &
+	FieldTextProps &
+	FieldLayoutProps & {
+		children?: ReactNode;
+	};
+
+function RadioGroup({
+	label,
+	description,
+	errorMessage,
+	className,
+	labelPosition,
+	children,
+	...props
+}: RadioGroupProps) {
 	return (
-		<RACRadioGroup {...rest} isRequired={isRequired}>
-			<Box
-				css={{
-					display: "flex",
-					gap: "$2",
-					flexDirection: "column",
-					alignItems: "flex-start",
-				}}
+		<RACRadioGroup {...props} className={clsx(fieldStyles.layout({ labelPosition }), className)}>
+			<Field
+				label={label}
+				description={description}
+				errorMessage={errorMessage}
+				isRequired={props.isRequired}
 			>
-				<Label isRequired={isRequired} content={label} />
-				{typeof children !== "function" && children}
-			</Box>
+				<Box
+					css={{
+						display: "flex",
+						gap: "$2",
+						flexDirection: "column",
+						alignItems: "flex-start",
+					}}
+				>
+					{children}
+				</Box>
+			</Field>
 		</RACRadioGroup>
 	);
-};
+}
 
 type RadioProps = Omit<RACRadioProps, "children"> & { label: string };
 const Radio = (props: RadioProps) => {

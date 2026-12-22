@@ -4,18 +4,32 @@ import {
 	SliderOutput as RACSliderOutput,
 	SliderTrack as RACSliderTrack,
 	SliderThumb as RACSliderThumb,
+	TextContext,
 } from "react-aria-components";
-import { Label } from "../label";
-import { useRef, useState, useLayoutEffect } from "react";
-import { sliderStyles as cls } from "@wwwares/ui-system";
+import { Field, type FieldLayoutProps } from "../field";
+import { useId, useRef, useState, useLayoutEffect } from "react";
+import { fieldStyles, sliderStyles as cls } from "@wwwares/ui-system";
 import clsx from "clsx";
 import { IconGripVertical } from "@tabler/icons-react";
 
-interface SliderProps extends Omit<RACSliderProps, "children"> {
+interface SliderProps extends Omit<RACSliderProps, "children" | "className">, FieldLayoutProps {
 	label: string;
+	description?: string;
+	errorMessage?: string;
+	isInvalid?: boolean;
 }
 
-function Slider({ label, ...props }: SliderProps) {
+function Slider({
+	label,
+	description,
+	errorMessage,
+	isInvalid,
+	className,
+	labelPosition,
+	...props
+}: SliderProps) {
+	const descriptionId = useId();
+	const errorId = useId();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [sliderWidth, setSliderWidth] = useState(0); // fallback width
 
@@ -26,7 +40,11 @@ function Slider({ label, ...props }: SliderProps) {
 	}, []);
 
 	return (
-		<RACSlider {...props}>
+		<RACSlider
+			{...props}
+			aria-describedby={clsx(descriptionId, errorId, props["aria-describedby"])}
+			className={clsx(fieldStyles.layout({ labelPosition }), className)}
+		>
 			{({ state }) => {
 				const thumbPercent = state.getThumbPercent(0);
 				const { minValue = 0, maxValue = 100, step = 1 } = props;
@@ -41,32 +59,44 @@ function Slider({ label, ...props }: SliderProps) {
 				const trackFillWidth = effectiveDeadZone + thumbPercent * (100 - effectiveDeadZone);
 
 				return (
-					<Label content={label} altContent={<RACSliderOutput />}>
-						<div ref={containerRef} className={clsx(cls.container, "group")}>
-							<div className={cls.track} />
-							<div
-								className={cls.trackFill}
-								style={{
-									width: `${trackFillWidth}%`,
-								}}
-							/>
-							<RACSliderTrack
-								style={{
-									width: `${100 - effectiveDeadZone}%`,
-									marginLeft: `${effectiveDeadZone}%`,
-								}}
-							>
-								<RACSliderThumb
-									className={cls.thumb}
+					// RAC's Slider doesn't link a description or an error to its thumb.
+					<TextContext.Provider
+						value={{
+							slots: { description: { id: descriptionId }, errorMessage: { id: errorId } },
+						}}
+					>
+						<Field
+							label={label}
+							description={description}
+							errorMessage={isInvalid ? errorMessage : undefined}
+							altContent={<RACSliderOutput />}
+						>
+							<div ref={containerRef} className={clsx(cls.container, "group")}>
+								<div className={cls.track} />
+								<div
+									className={cls.trackFill}
 									style={{
-										left: `${state.getThumbPercent(0) * 100}%`,
+										width: `${trackFillWidth}%`,
+									}}
+								/>
+								<RACSliderTrack
+									style={{
+										width: `${100 - effectiveDeadZone}%`,
+										marginLeft: `${effectiveDeadZone}%`,
 									}}
 								>
-									<IconGripVertical size={12} />
-								</RACSliderThumb>
-							</RACSliderTrack>
-						</div>
-					</Label>
+									<RACSliderThumb
+										className={cls.thumb}
+										style={{
+											left: `${state.getThumbPercent(0) * 100}%`,
+										}}
+									>
+										<IconGripVertical size={12} />
+									</RACSliderThumb>
+								</RACSliderTrack>
+							</div>
+						</Field>
+					</TextContext.Provider>
 				);
 			}}
 		</RACSlider>

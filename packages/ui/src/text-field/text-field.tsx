@@ -1,25 +1,39 @@
-// import { styled } from "@wwwares/ui-system/jsx";
-import { textFieldRecipe } from "@wwwares/ui-system";
+import clsx from "clsx";
+import { fieldStyles, textFieldRecipe } from "@wwwares/ui-system";
 import {
-	TextField as RACTextField,
 	Input as RACInput,
+	TextField as RACTextField,
 	type TextFieldProps as RACTextFieldProps,
 } from "react-aria-components";
-import { Label } from "../label";
+import { Field, type FieldLayoutProps, type FieldTextProps } from "../field";
 
-// const StyledInput = styled(RACInput, textFieldRecipe);
+type TextFieldProps = Omit<RACTextFieldProps, "children" | "className"> &
+	FieldTextProps &
+	FieldLayoutProps & {
+		placeholder?: string;
+	};
 
-type TextFieldProps = { label: string } & RACTextFieldProps;
-
-const TextField = ({ isRequired, label, ...props }: TextFieldProps) => {
-	const cls = textFieldRecipe();
+function TextField({
+	label,
+	description,
+	errorMessage,
+	labelPosition,
+	className,
+	placeholder,
+	...props
+}: TextFieldProps) {
 	return (
-		<RACTextField {...props} style={{ width: "100%" }}>
-			<Label isRequired={isRequired} content={label} style={{ width: "100%" }}>
-				<RACInput className={cls} />
-			</Label>
+		<RACTextField {...props} className={clsx(fieldStyles.layout({ labelPosition }), className)}>
+			<Field
+				label={label}
+				description={description}
+				errorMessage={errorMessage}
+				isRequired={props.isRequired}
+			>
+				<RACInput placeholder={placeholder} className={textFieldRecipe()} />
+			</Field>
 		</RACTextField>
 	);
-};
+}
 
 export { TextField, type TextFieldProps };

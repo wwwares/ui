@@ -6,7 +6,6 @@ import {
 	Card,
 	Checkbox,
 	Select,
-	Spinner,
 	TextField,
 	SegmentedControlGroup,
 	SegmentedControlOption,
@@ -50,7 +49,7 @@ type Story = StoryObj<typeof meta>;
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Default: Story = {
 	args: {},
-	render: (args) => {
+	render: () => {
 		return (
 			<Card css={{ width: "700px" }}>
 				<Tabs

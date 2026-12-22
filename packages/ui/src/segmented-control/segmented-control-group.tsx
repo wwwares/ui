@@ -1,15 +1,37 @@
-import { segmentedControlStyles } from "@wwwares/ui-system";
+import clsx from "clsx";
+import { fieldStyles, segmentedControlStyles } from "@wwwares/ui-system";
+import type { ReactNode } from "react";
 import {
 	RadioGroup as RACRadioGroup,
 	type RadioGroupProps as RACRadioGroupProps,
 } from "react-aria-components";
+import { Field, type FieldLayoutProps, type FieldTextProps } from "../field";
 
-type SegmentedControlGroupProps = RACRadioGroupProps;
+type SegmentedControlGroupProps = Omit<RACRadioGroupProps, "children" | "className"> &
+	Partial<FieldTextProps> &
+	FieldLayoutProps & {
+		children?: ReactNode;
+	};
 
-function SegmentedControlGroup({ children, ...props }: SegmentedControlGroupProps) {
+function SegmentedControlGroup({
+	label = "",
+	description,
+	errorMessage,
+	className,
+	labelPosition,
+	children,
+	...props
+}: SegmentedControlGroupProps) {
 	return (
-		<RACRadioGroup className={segmentedControlStyles.container} {...props}>
-			{children}
+		<RACRadioGroup {...props} className={clsx(fieldStyles.layout({ labelPosition }), className)}>
+			<Field
+				label={label}
+				description={description}
+				errorMessage={errorMessage}
+				isRequired={props.isRequired}
+			>
+				<div className={segmentedControlStyles.container}>{children}</div>
+			</Field>
 		</RACRadioGroup>
 	);
 }

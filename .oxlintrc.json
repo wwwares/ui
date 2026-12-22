@@ -7,5 +7,7 @@
 		"perf": "warn"
 	},
 	"ignorePatterns": ["**/dist/**", "**/.turbo/**", "**/storybook-static/**"],
-	"rules": {}
+	"rules": {
+		"react/react-in-jsx-scope": "off"
+	}
 }

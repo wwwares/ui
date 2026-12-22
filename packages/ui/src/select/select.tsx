@@ -2,7 +2,7 @@
 import { useId, type HTMLProps } from "react";
 import { Label } from "../label";
 import clsx from "clsx";
-import { selectStyles } from "@wwwares/ui-system";
+import { fieldStyles, labelTextStyles, selectStyles } from "@wwwares/ui-system";
 
 import { styled } from "../styled";
 
@@ -39,8 +39,8 @@ function Select(props: SelectProps) {
 	const displayLabel = options.find((option) => option.value === props.value)?.label;
 
 	return (
-		// Full container width hack?
-		<Label isRequired={isRequired} content={label}>
+		<label className={clsx(labelTextStyles, fieldStyles.column)}>
+			<Label isRequired={isRequired} content={label} elementType="span" />
 			<Box css={{ width: "100%", flexDirection: "column", display: "flex" }}>
 				<Box css={{ position: "relative" }}>
 					<SelectEl {...rest} className={cn} id={selectId}>
@@ -62,7 +62,7 @@ function Select(props: SelectProps) {
 					<SelectBackdrop />
 				</Box>
 			</Box>
-		</Label>
+		</label>
 	);
 }
 

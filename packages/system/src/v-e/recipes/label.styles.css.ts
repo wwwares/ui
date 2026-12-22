@@ -7,3 +7,8 @@ export const labelTextStyles = style({
 	fontWeight: "500",
 	lineHeight: 1,
 });
+
+export const labelStyles = style([
+	labelTextStyles,
+	{ display: "flex", justifyContent: "space-between" },
+]);

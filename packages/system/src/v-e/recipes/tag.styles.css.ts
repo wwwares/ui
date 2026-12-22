@@ -43,19 +43,12 @@ export const tag = recipe({
 	},
 });
 
-export const container = style({
-	display: "flex",
-	flexDirection: "column",
-	gap: themeContract.spacing[1],
-});
-
 export const tagWrapper = style({
 	display: "flex",
 	gap: themeContract.spacing[3],
 });
 
 export const tagSlots = {
-	container,
 	tagWrapper,
 	tag,
 };

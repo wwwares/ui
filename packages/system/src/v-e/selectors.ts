@@ -19,6 +19,8 @@ export const is = {
 	unpressed: ":is([aria-pressed=false], [data-unpressed])",
 	checked: ":is(:checked, [data-checked])",
 	disabled: ":is(:disabled, [data-disabled])",
+	// Native `:invalid` matches a required field before anyone types.
+	invalid: ":is([data-invalid], [aria-invalid=true])",
 	loading: ":is([data-loading], [aria-busy=true])",
 	empty: ":is(:empty, [data-empty])",
 	entering: "[data-entering]",
@@ -52,6 +54,7 @@ export const selectors = {
 	pressed: `&${is.pressed}`,
 	unpressed: `&${is.unpressed}`,
 	disabled: `&${is.disabled}`,
+	invalid: `&${is.invalid}`,
 	loading: `&${is.loading}`,
 	empty: `&${is.empty}`,
 	entering: `&${is.entering}`,

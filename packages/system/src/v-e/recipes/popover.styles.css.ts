@@ -1,5 +1,4 @@
 import { style } from "@vanilla-extract/css";
-import { recipe } from "@vanilla-extract/recipes";
 import { themeContract } from "../contract.css";
 import { selectors } from "../selectors";
 import { innerEdge } from "./_edge";
@@ -97,32 +96,6 @@ const tick = style({
 	color: themeContract.semantic.text.label,
 });
 
-const divider = recipe({
-	base: {
-		opacity: 0.6,
-		flexShrink: 0,
-	},
-	variants: {
-		orientation: {
-			vertical: {
-				width: "1px",
-				alignSelf: "stretch",
-				borderLeft: `1px solid ${themeContract.semantic.borders.ridge.interactive.neutral.default}`,
-			},
-			horizontal: {
-				height: "1px",
-				alignSelf: "stretch",
-				borderTop: `1px solid ${themeContract.semantic.borders.ridge.interactive.neutral.default}`,
-				// The line spans the popover's full width, past its padding.
-				marginInline: `calc(${themeContract.spacing[1]} * -1)`,
-			},
-		},
-	},
-	defaultVariants: {
-		orientation: "vertical",
-	},
-});
-
 export const popoverStyles = {
 	popover,
 	raised,
@@ -130,5 +103,4 @@ export const popoverStyles = {
 	list,
 	item,
 	tick,
-	divider,
 };

@@ -1,7 +1,10 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { themeContract } from "../contract.css";
-import { selectors } from "../selectors";
+import { is, selectors } from "../selectors";
+import { withOpacity } from "../utils";
 import { edge } from "./_edge";
+
+const invalidBorder = themeContract.semantic.borders.feedback.error.default;
 
 export const textFieldRecipe = recipe({
 	base: {
@@ -18,6 +21,7 @@ export const textFieldRecipe = recipe({
 		width: "100%",
 		display: "flex",
 		alignItems: "center",
+		color: themeContract.semantic.text.default,
 
 		"::placeholder": {
 			color: themeContract.colors.stone[400],
@@ -27,6 +31,14 @@ export const textFieldRecipe = recipe({
 			[selectors.hover]: edge("well", "neutral", "hover"),
 			[selectors.active]: edge("well", "neutral", "pressed"),
 			[selectors.focusWithin]: edge("well", "neutral", "pressed"),
+			// The invalid edge stays red through hover and focus.
+			[selectors.invalid]: {
+				borderColor: invalidBorder,
+				boxShadow: `0 0 0 3px ${withOpacity(invalidBorder, 20)}`,
+			},
+			[`&${is.invalid}:focus-within`]: {
+				boxShadow: `0 0 0 3px ${withOpacity(invalidBorder, 45)}`,
+			},
 		},
 	},
 });

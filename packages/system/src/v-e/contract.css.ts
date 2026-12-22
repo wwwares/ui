@@ -325,6 +325,8 @@ export const themeContract = createThemeContract({
 			label: "",
 			default: "",
 			inverted: "",
+			/** Colors a field's error message. */
+			invalid: "",
 			feedback: {
 				success: {
 					default: "",

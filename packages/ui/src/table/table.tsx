@@ -86,11 +86,14 @@ function Table<T extends { id: Key }>(props: TableProps<T>) {
 							)}
 							{/* use Collection to render dynamic row cells alongside the checkbox */}
 							<Collection items={columns}>
-								{(column) => (
-									<RACCell className={tableStyles.tableCellStyles}>
-										{typeof item[column.id] === "function" ? item[column.id]() : item[column.id]}
-									</RACCell>
-								)}
+								{(column) => {
+									const value = item[column.id];
+									return (
+										<RACCell className={tableStyles.tableCellStyles}>
+											{typeof value === "function" ? value() : value}
+										</RACCell>
+									);
+								}}
 							</Collection>
 						</RACRow>
 					)}

@@ -1,45 +1,49 @@
 import { IconCheck, IconDots, IconX } from "@tabler/icons-react";
-import { type SwitchProps as RACSwitchProps, Switch as RACSwitch } from "react-aria-components";
-import { Label, type LabelProps } from "../label";
-import { switchSlots } from "@wwwares/ui-system";
+import { fieldStyles, switchSlots } from "@wwwares/ui-system";
+import {
+	SwitchButton as RACSwitchButton,
+	SwitchField as RACSwitchField,
+	type SwitchFieldProps as RACSwitchFieldProps,
+} from "react-aria-components";
+import { ToggleField, type ToggleTextProps } from "../field";
 import { styled } from "../styled";
 
-interface SwitchProps extends Omit<RACSwitchProps, "children"> {
-	label: string;
-	labelPosition?: LabelProps["labelPosition"];
-}
+type SwitchProps = Omit<RACSwitchFieldProps, "children" | "className"> & ToggleTextProps;
 
 const Box = styled("div");
 
-function Switch(props: SwitchProps) {
-	const { label, labelPosition = "beside" } = props;
-
+function Switch({ label, description, errorMessage, labelPosition, ...props }: SwitchProps) {
 	return (
-		<RACSwitch {...props} className="group">
+		<RACSwitchField {...props} className={fieldStyles.column}>
 			{({ isSelected }) => (
-				<>
-					<Label labelPosition={labelPosition} content={label} elementType="div">
-						<Box className={switchSlots.switchRoot}>
-							<Box className={switchSlots.switchThumb}>
-								<Box
-									css={{
-										color: "$stone400",
-										justifySelf: "center",
-										alignSelf: "center",
-										display: "inline-grid",
-									}}
-								>
-									<IconDots size="8" />
-								</Box>
+				<ToggleField
+					button={RACSwitchButton}
+					label={label}
+					description={description}
+					errorMessage={errorMessage}
+					labelPosition={labelPosition}
+					isRequired={props.isRequired}
+				>
+					<div className={switchSlots.switchRoot}>
+						<div className={switchSlots.switchThumb}>
+							<Box
+								css={{
+									color: "$stone400",
+									justifySelf: "center",
+									alignSelf: "center",
+									display: "inline-grid",
+								}}
+							>
+								<IconDots size="8" />
 							</Box>
-							<span className={switchSlots.switchIcon}>
-								{isSelected ? <IconCheck size="16px" /> : <IconX size="16px" />}
-							</span>
-						</Box>
-					</Label>
-				</>
+						</div>
+						<span className={switchSlots.switchIcon}>
+							{isSelected ? <IconCheck size="16px" /> : <IconX size="16px" />}
+						</span>
+					</div>
+				</ToggleField>
 			)}
-		</RACSwitch>
+		</RACSwitchField>
 	);
 }
 

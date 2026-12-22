@@ -12,6 +12,7 @@ import {
 	type Selection,
 } from "react-aria-components";
 import { Button } from "../button";
+import { Divider } from "../divider";
 import type { MenuItemType } from "./menu-item";
 
 interface FilterButtonProps {
@@ -95,7 +96,7 @@ function FilterButton({
 					{label}
 					{selected && (
 						<>
-							<span className={popoverStyles.divider()} aria-hidden />
+							<Divider orientation="vertical" />
 							<span className={s.filterButtonValue}>{valueLabel}</span>
 						</>
 					)}

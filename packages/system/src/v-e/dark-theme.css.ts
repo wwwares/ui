@@ -14,6 +14,7 @@ export const darkTheme = createTheme(themeContract, {
 			label: tailwindColors.neutral[100],
 			default: tailwindColors.white,
 			inverted: tailwindColors.stone[50],
+			invalid: tailwindColors.red[400],
 			feedback: {
 				success: {
 					default: tailwindColors.green[100],

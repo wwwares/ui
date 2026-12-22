@@ -42,7 +42,7 @@ export const Default: Story = {
 					{...args}
 					value={value}
 					onChange={(v) => {
-						setValue(v.target.value);
+						setValue(v.currentTarget.value);
 					}}
 				/>
 			</div>

@@ -14,7 +14,6 @@ const animateWith = (name: string) => ({
 	[selectors.exiting]: { animation: `${name} 150ms ease-in reverse` },
 });
 
-const border = `1px solid ${themeContract.semantic.borders.surface.ring}`;
 const sideWidth = "min(28rem, 100vw)";
 
 const overlayRecipe = recipe({
