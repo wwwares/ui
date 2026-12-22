@@ -11,7 +11,9 @@ import {
 import { Checkbox } from "../checkbox";
 
 interface GridListItemType {
-	content: string;
+	content: ReactNode;
+	/** Read by screen readers and matched when someone types to find a row */
+	textValue: string;
 	icon?: ReactNode;
 	isDisabled?: RACGridListItemProps["isDisabled"];
 	onAction?: RACGridListItemProps["onAction"];
@@ -27,7 +29,7 @@ function GridListItem({ item }: { item: GridListItemType }) {
 	return (
 		<RACGridListItem
 			id={item.id}
-			textValue={item.content}
+			textValue={item.textValue}
 			className={listStyles.item}
 			isDisabled={item.isDisabled}
 			onAction={item.onAction}

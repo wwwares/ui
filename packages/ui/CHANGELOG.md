@@ -1,5 +1,12 @@
 # @wwwares/ui-react
 
+## 0.10.0
+
+### Minor Changes
+
+- - grid list `content` can be any React node
+  - grid list items now require `textValue`
+
 ## 0.9.0
 
 ### Minor Changes

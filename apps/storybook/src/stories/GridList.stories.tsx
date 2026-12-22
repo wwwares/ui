@@ -1,13 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { IconFile, IconFolder, IconPhoto } from "@tabler/icons-react";
-import { Box, GridList, type GridListItemType } from "@wwwares/ui-react";
+import { Box, Button, Flex, GridList, type GridListItemType } from "@wwwares/ui-react";
 
 const files: GridListItemType[] = [
-	{ id: "documents", content: "Documents", icon: <IconFolder size={16} /> },
-	{ id: "photo", content: "Beach.jpg", icon: <IconPhoto size={16} /> },
-	{ id: "notes", content: "Notes.txt", icon: <IconFile size={16} /> },
-	{ id: "archive", content: "Archive.zip", icon: <IconFile size={16} />, isDisabled: true },
+	{ id: "documents", content: "Documents", textValue: "Documents", icon: <IconFolder size={16} /> },
+	{ id: "photo", content: "Beach.jpg", textValue: "Beach.jpg", icon: <IconPhoto size={16} /> },
+	{ id: "notes", content: "Notes.txt", textValue: "Notes.txt", icon: <IconFile size={16} /> },
+	{
+		id: "archive",
+		content: "Archive.zip",
+		textValue: "Archive.zip",
+		icon: <IconFile size={16} />,
+		isDisabled: true,
+	},
 ];
 
 const meta = {
@@ -42,4 +48,25 @@ export const MultipleSelection: Story = {
 
 export const Empty: Story = {
 	args: { items: [], renderEmptyState: () => "No files" },
+};
+
+const people: GridListItemType[] = [
+	{ id: "ada", name: "Ada Lovelace", role: "Owner" },
+	{ id: "grace", name: "Grace Hopper", role: "Editor" },
+].map(({ id, name, role }) => ({
+	id,
+	textValue: name,
+	content: (
+		<Flex css={{ width: "100%", alignItems: "center", justifyContent: "space-between" }}>
+			<div>
+				<div>{name}</div>
+				<Box css={{ fontSize: "$sm" }}>{role}</Box>
+			</div>
+			<Button onPress={() => console.log(id)}>Remove</Button>
+		</Flex>
+	),
+}));
+
+export const CustomContent: Story = {
+	args: { "aria-label": "People", items: people, selectionMode: "multiple" },
 };
