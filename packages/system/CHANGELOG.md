@@ -1,5 +1,11 @@
 # @wwwares/ui-system
 
+## 0.8.1
+
+### Patch Changes
+
+- - remove the focus outline from modals, drawers and the workbench
+
 ## 0.8.0
 
 ### Minor Changes

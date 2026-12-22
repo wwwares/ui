@@ -39,6 +39,8 @@ export const bodyRecipe = recipe({
 });
 
 export const frameStyles = style({
+	// The dialog takes focus when it opens.
+	outline: "none",
 	display: "flex",
 	flexDirection: "column",
 	flex: "1 1 auto",
