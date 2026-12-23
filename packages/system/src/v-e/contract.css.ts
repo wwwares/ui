@@ -348,6 +348,17 @@ export const themeContract = createThemeContract({
 			},
 		},
 		bg: {
+			progress: {
+				/** This sits on top of every fill color and needs to be translucent. */
+				glaze: "",
+				fill: {
+					neutral: "",
+					primary: "",
+					success: "",
+					warning: "",
+					danger: "",
+				},
+			},
 			raised: {
 				interactive: {
 					primary: {
@@ -429,7 +440,7 @@ export const themeContract = createThemeContract({
 				chrome: "",
 				/** Strip that divides a surface into sections: modal markers, calendar weekdays */
 				band: "",
-				/** Recessed container holding controls or rows: slider track, segmented control, table */
+				/** Recessed container holding controls or rows: slider track, progress bar, segmented control, table */
 				tray: "",
 				hover: "",
 				pressed: "",
@@ -440,6 +451,13 @@ export const themeContract = createThemeContract({
 			},
 		},
 		borders: {
+			/** `fill` and `innerEdge` can be one color or a color for each edge, e.g. `white transparent black`. */
+			progress: {
+				/** Border around the filled part */
+				fill: "",
+				/** Line just inside the filled part's border */
+				innerEdge: "",
+			},
 			surface: {
 				hairline: "",
 				divider: "",

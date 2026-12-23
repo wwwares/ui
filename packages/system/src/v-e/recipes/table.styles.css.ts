@@ -1,6 +1,7 @@
 import { createVar, style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
 import { selectors } from "../selectors";
+import { withOpacity } from "../utils";
 
 const cellBorder = `1px solid ${themeContract.semantic.borders.surface.ring}`;
 
@@ -82,6 +83,17 @@ const tableCellStyles = style({
 	},
 });
 
+const tableEmptyStyles = style({
+	background: themeContract.semantic.bg.surface.card,
+	border: cellBorder,
+	borderRadius: themeContract.radii.md,
+	color: withOpacity(themeContract.semantic.text.label, 75),
+	fontSize: "14px",
+	fontWeight: 400,
+	padding: `${themeContract.spacing[8]} ${themeContract.spacing[4]}`,
+	textAlign: "center",
+});
+
 const tableCheckboxStyles = style({
 	// borderRight: `1px solid ${themeContract.semantic.borders.surface.divider}`,
 	// boxShadow: `1px 0 0 0 ${themeContract.semantic.borders.surface.highlight}`,
@@ -101,4 +113,5 @@ export const tableStyles = {
 	tableCheckboxStyles,
 	tableRowStyles,
 	tableCellStyles,
+	tableEmptyStyles,
 };

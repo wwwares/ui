@@ -35,6 +35,16 @@ export const darkTheme = createTheme(themeContract, {
 			},
 		},
 		bg: {
+			progress: {
+				glaze: `linear-gradient(${withOpacity(tailwindColors.white, 20)}, transparent)`,
+				fill: {
+					neutral: tailwindColors.neutral[400],
+					primary: tailwindColors.blue[600],
+					success: tailwindColors.green[700],
+					warning: tailwindColors.amber[500],
+					danger: tailwindColors.red[600],
+				},
+			},
 			feedback: {
 				success: {
 					default: `linear-gradient(to bottom right, ${withOpacity(tailwindColors.green[950], 80)}, ${withOpacity(tailwindColors.green[900], 60)}, ${withOpacity(tailwindColors.green[800], 40)})`,
@@ -116,6 +126,10 @@ export const darkTheme = createTheme(themeContract, {
 			},
 		},
 		borders: {
+			progress: {
+				fill: `${withOpacity(tailwindColors.white, 35)} ${withOpacity(tailwindColors.white, 12)} ${withOpacity(tailwindColors.white, 12)}`,
+				innerEdge: "transparent",
+			},
 			surface: {
 				hairline: withOpacity(tailwindColors.white, 6),
 				divider: tailwindColors.neutral[700],

@@ -1,17 +1,16 @@
-import React from "react";
-import { styled } from "../styled";
-import { spinnerRecipe, type SpinnerVariants } from "@wwwares/ui-system";
+import { spinnerArc, spinnerRecipe, spinnerRing, type SpinnerVariants } from "@wwwares/ui-system";
 import clsx from "clsx";
-
-const SpinnerDiv = styled("div");
+import { forwardRef } from "react";
 
 export type SpinnerProps = SpinnerVariants & {
 	className?: string;
 };
 
-export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
-	({ inverted, className, ...props }, ref) => {
-		const cls = clsx(spinnerRecipe({ inverted }), className);
-		return <SpinnerDiv ref={ref} {...props} className={cls} />;
-	},
+export const Spinner = forwardRef<SVGSVGElement, SpinnerProps>(
+	({ inverted, size, color, className }, ref) => (
+		<svg ref={ref} className={clsx(spinnerRecipe({ inverted, size, color }), className)}>
+			<circle className={spinnerRing} />
+			<circle className={spinnerArc} pathLength={4} />
+		</svg>
+	),
 );

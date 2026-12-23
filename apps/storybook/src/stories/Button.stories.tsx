@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconArtboard } from "@tabler/icons-react";
+import { Fragment, useState } from "react";
 
-import { Button } from "@wwwares/ui-react";
+import { Button, Card } from "@wwwares/ui-react";
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = {
@@ -52,4 +53,41 @@ export const IconVariant: Story = {
 		variant: "icon",
 		children: <IconArtboard />,
 	},
+};
+
+const SaveButton = () => {
+	const [isPending, setIsPending] = useState(false);
+	const save = () => {
+		setIsPending(true);
+		setTimeout(() => setIsPending(false), 2000);
+	};
+	return (
+		<Button intent="primary" isPending={isPending} onPress={save}>
+			Save changes
+		</Button>
+	);
+};
+
+export const Pending: Story = {
+	render: () => (
+		<Card>
+			<div style={{ display: "grid", gridTemplateColumns: "repeat(4, auto)", gap: "16px" }}>
+				{[false, true].map((isPending) => (
+					<Fragment key={String(isPending)}>
+						<Button isPending={isPending}>Neutral</Button>
+						<Button intent="primary" isPending={isPending}>
+							Primary
+						</Button>
+						<Button intent="danger" isPending={isPending}>
+							Danger
+						</Button>
+						<Button variant="icon" aria-label="Artboard" isPending={isPending}>
+							<IconArtboard />
+						</Button>
+					</Fragment>
+				))}
+				<SaveButton />
+			</div>
+		</Card>
+	),
 };

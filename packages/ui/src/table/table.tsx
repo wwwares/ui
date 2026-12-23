@@ -10,6 +10,7 @@ import {
 	Collection,
 	Key,
 } from "react-aria-components";
+import type { ReactNode } from "react";
 import { Flex } from "../flex";
 import { Checkbox } from "../checkbox";
 import { Box } from "../box";
@@ -28,6 +29,8 @@ type TableProps<T extends { id: Key }> = {
 	onSelectionChange?: RACTableProps["onSelectionChange"];
 	selectedKeys?: RACTableProps["selectedKeys"];
 	onRowAction?: RACTableProps["onRowAction"];
+	/** Shown in place of the rows when there are no items */
+	emptyState?: ReactNode;
 };
 function Table<T extends { id: Key }>(props: TableProps<T>) {
 	const {
@@ -38,6 +41,7 @@ function Table<T extends { id: Key }>(props: TableProps<T>) {
 		onSelectionChange,
 		selectedKeys,
 		onRowAction,
+		emptyState = "Nothing to show",
 	} = props;
 
 	return (
@@ -74,7 +78,7 @@ function Table<T extends { id: Key }>(props: TableProps<T>) {
 				<RACTableBody
 					items={items}
 					dependencies={[columns]}
-					renderEmptyState={() => "todo: add me"}
+					renderEmptyState={() => <div className={tableStyles.tableEmptyStyles}>{emptyState}</div>}
 					className={tableStyles.tableBodyStyles}
 				>
 					{(item) => (

@@ -21,7 +21,7 @@ export const is = {
 	disabled: ":is(:disabled, [data-disabled])",
 	// Native `:invalid` matches a required field before anyone types.
 	invalid: ":is([data-invalid], [aria-invalid=true])",
-	loading: ":is([data-loading], [aria-busy=true])",
+	loading: ":is([data-loading], [data-pending], [aria-busy=true])",
 	empty: ":is(:empty, [data-empty])",
 	entering: "[data-entering]",
 	exiting: "[data-exiting]",

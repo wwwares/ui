@@ -1,5 +1,17 @@
 # @wwwares/ui-system
 
+## 0.10.0
+
+### Minor Changes
+
+- - add progress bar
+  - add `isPending` to the button, which shows a spinner and ignores presses
+  - add `emptyState` to the table
+  - the spinner follows the theme, and has `size` and `color` options
+  - the spinner is now an `svg`, which changes the type of its `ref`
+  - add `bg.progress` and `borders.progress` to the theme contract
+  - `selectors.loading` also matches `data-pending`
+
 ## 0.9.0
 
 ### Minor Changes

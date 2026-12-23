@@ -3,7 +3,12 @@ export { themeContract } from "./contract.css";
 export { darkTheme } from "./dark-theme.css";
 export { lightTheme } from "./light-theme.css";
 export { type AlertVariants, alertStyles } from "./recipes/alert.styles.css";
-export { type ButtonVariants, button, buttonContent } from "./recipes/button.styles.css";
+export {
+	type ButtonVariants,
+	button,
+	buttonContent,
+	buttonSpinner,
+} from "./recipes/button.styles.css";
 export { calendarStyles } from "./recipes/calendar.styles.css";
 export { type CardRecipeVariants, cardRecipe } from "./recipes/card.recipe.css";
 export { controlGroupStyles } from "./recipes/control-group.styles.css";
@@ -18,11 +23,17 @@ export { labelStyles, labelTextStyles } from "./recipes/label.styles.css";
 export { listStyles } from "./recipes/list.styles.css";
 export { type ModalBodyVariants, modalStyles } from "./recipes/modal.styles.css";
 export { popoverStyles } from "./recipes/popover.styles.css";
+export { progressBarStyles } from "./recipes/progress-bar.styles.css";
 export { radioCircleStyles, radioDotStyles } from "./recipes/radio.styles.css";
 export { segmentedControlStyles } from "./recipes/segmented-control.styles.css";
 export { selectStyles } from "./recipes/select.styles.css";
 export { sliderStyles } from "./recipes/slider.styles.css";
-export { type SpinnerVariants, spinnerRecipe } from "./recipes/spinner.styles.css";
+export {
+	type SpinnerVariants,
+	spinnerArc,
+	spinnerRecipe,
+	spinnerRing,
+} from "./recipes/spinner.styles.css";
 export { switchSlots } from "./recipes/switch.styles.css";
 export { tab, tabsContainer } from "./recipes/tabs.styles.css";
 export { tagSlots } from "./recipes/tag.styles.css";

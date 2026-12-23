@@ -20,6 +20,7 @@ const surface = (intent: Intent, state: keyof typeof BAND_POSITION) => ({
 const surfaceStates = (intent: Intent) => ({
 	[selectors.hover]: surface(intent, "hover"),
 	[selectors.pressed]: surface(intent, "pressed"),
+	[selectors.loading]: surface(intent, "default"),
 });
 
 const iconSurface = (color: string) => ({
@@ -36,7 +37,16 @@ export const buttonContent = style({
 		[`.wwware-button${is.pressed} &`]: {
 			transform: "translateY(1px)",
 		},
+		// `visibility: hidden` would remove the button's name for screen readers.
+		[`.wwware-button${is.loading} &`]: { opacity: 0 },
 	},
+});
+
+export const buttonSpinner = style({
+	position: "absolute",
+	inset: 0,
+	display: "grid",
+	placeItems: "center",
 });
 
 export const button = recipe({
@@ -71,6 +81,7 @@ export const button = recipe({
 				cursor: "not-allowed",
 				opacity: 0.5,
 			},
+			[selectors.loading]: { cursor: "progress" },
 		},
 	},
 	variants: {
@@ -113,6 +124,7 @@ export const button = recipe({
 				selectors: {
 					[selectors.hover]: iconSurface(themeContract.semantic.bg.fill.hover),
 					[selectors.pressed]: iconSurface(themeContract.semantic.bg.fill.pressed),
+					[selectors.loading]: iconSurface("transparent"),
 				},
 			},
 		},

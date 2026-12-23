@@ -37,6 +37,16 @@ export const lightTheme = createTheme(themeContract, {
 			},
 		},
 		bg: {
+			progress: {
+				glaze: `linear-gradient(${withOpacity(tailwindColors.white, 20)}, transparent)`,
+				fill: {
+					neutral: tailwindColors.stone[600],
+					primary: tailwindColors.blue[600],
+					success: tailwindColors.green[700],
+					warning: tailwindColors.amber[500],
+					danger: tailwindColors.red[600],
+				},
+			},
 			feedback: {
 				success: {
 					default: `linear-gradient(to bottom right, ${tailwindColors.green[50]}, ${tailwindColors.green[50]}, ${tailwindColors.green[100]})`,
@@ -117,6 +127,10 @@ export const lightTheme = createTheme(themeContract, {
 			},
 		},
 		borders: {
+			progress: {
+				fill: withOpacity(tailwindColors.black, 25),
+				innerEdge: `${withOpacity(tailwindColors.white, 35)} ${withOpacity(tailwindColors.white, 10)} transparent`,
+			},
 			surface: {
 				/** Edge inside a surface */
 				hairline: tailwindColors.stone[200],

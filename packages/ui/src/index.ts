@@ -13,6 +13,7 @@ export * from "./grid-list";
 export * from "./keycode";
 export * from "./menu";
 export * from "./modal";
+export * from "./progress-bar";
 export * from "./radio";
 export * from "./segmented-control";
 export * from "./select";
