@@ -15,7 +15,7 @@ import {
 	Radio,
 	Tag,
 	TagGroup,
-	MenuButton,
+	Menu,
 	Switch,
 	Slider,
 	DatePicker,
@@ -147,13 +147,13 @@ export const Default: Story = {
 								<SegmentedControlOption title="test2" value="2" />
 								<SegmentedControlOption title="Test 3" value="3" />
 							</SegmentedControlGroup>
-							<MenuButton
+							<Menu
 								items={[
 									{ content: "Duplicate", id: "1", icon: "🙌" },
 									{ content: "Edit", id: "2", icon: "✏" },
 									{ content: "Delete", id: "3", icon: "🚮", keyCode: ["K"] },
 								]}
-								label="Open menu"
+								activator={<Button>Open menu</Button>}
 							/>
 							<Flex>
 								<FilterButton items={[{ id: "1", content: "Filter 1" }]} label="Stream" />

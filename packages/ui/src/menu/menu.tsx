@@ -1,5 +1,5 @@
 import {
-	Menu,
+	Menu as RACMenu,
 	MenuSection,
 	MenuTrigger,
 	OverlayTriggerStateContext,
@@ -7,20 +7,19 @@ import {
 	type MenuProps as RACMenuProps,
 	type MenuTriggerProps as RACMenuTriggerProps,
 } from "react-aria-components";
-import { type ReactNode, useContext } from "react";
-import { Button } from "../button";
+import { type ReactElement, type ReactNode, useContext } from "react";
 import { MenuItem, type MenuItemType } from "./menu-item";
 import { listStyles, popoverStyles } from "@wwwares/ui-system";
 
 type TrayRender = (renderProps: { close(): void }) => ReactNode;
 type MenuTray = { items: MenuItemType[] } | TrayRender;
 
-interface RACMenuButtonProps<T>
-	extends Omit<RACMenuProps<T>, "items">, Omit<RACMenuTriggerProps, "children"> {
-	label?: string;
-}
-
-interface MenuButtonProps<T> extends RACMenuButtonProps<T> {
+interface MenuProps
+	extends
+		Omit<RACMenuProps<object>, "items" | "children" | "className" | "aria-label">,
+		Omit<RACMenuTriggerProps, "children"> {
+	/** Opens the menu and gives it a name */
+	activator: ReactElement;
 	items: MenuItemType[];
 	tray?: MenuTray;
 }
@@ -34,12 +33,26 @@ function MenuTrayContent({ render }: { render: TrayRender }) {
 	return <div className={popoverStyles.tray}>{render({ close: () => state?.close() })}</div>;
 }
 
-function MenuButton<T extends object>({ label, items, tray, ...props }: MenuButtonProps<T>) {
+function Menu({
+	activator,
+	items,
+	tray,
+	isOpen,
+	defaultOpen,
+	onOpenChange,
+	trigger,
+	...props
+}: MenuProps) {
 	return (
-		<MenuTrigger {...props}>
-			<Button>{label}</Button>
+		<MenuTrigger
+			isOpen={isOpen}
+			defaultOpen={defaultOpen}
+			onOpenChange={onOpenChange}
+			trigger={trigger}
+		>
+			{activator}
 			<Popover className={popoverStyles.popover}>
-				<Menu {...props} className={listStyles.list}>
+				<RACMenu {...props} className={listStyles.list}>
 					{/*Render a section if there is a tray (second section)*/}
 					{tray ? (
 						<MenuSection className={popoverStyles.raised}>
@@ -53,11 +66,11 @@ function MenuButton<T extends object>({ label, items, tray, ...props }: MenuButt
 							<MenuItems items={tray.items} />
 						</MenuSection>
 					)}
-				</Menu>
+				</RACMenu>
 				{typeof tray === "function" && <MenuTrayContent render={tray} />}
 			</Popover>
 		</MenuTrigger>
 	);
 }
 
-export { MenuButton, type MenuButtonProps, type MenuItemType, type MenuTray };
+export { Menu, type MenuProps, type MenuItemType, type MenuTray };

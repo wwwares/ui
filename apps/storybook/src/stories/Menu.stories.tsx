@@ -1,20 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import {
+	IconDots,
 	IconEye,
 	IconLayoutGrid,
 	IconLayoutNavbar,
 	IconLayoutSidebar,
 	IconMaximize,
 } from "@tabler/icons-react";
-import { Button, Flex, Keycode, MenuButton, type MenuItemType } from "@wwwares/ui-react";
+import { Button, Flex, Keycode, Menu, type MenuItemType } from "@wwwares/ui-react";
 
 const meta = {
 	title: "Example/Menu",
-	component: MenuButton,
+	component: Menu,
 	parameters: { layout: "centered" },
 	tags: ["autodocs"],
-} satisfies Meta<typeof MenuButton>;
+} satisfies Meta<typeof Menu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -41,21 +42,32 @@ const view: MenuItemType[] = [
 ];
 
 export const Default: Story = {
-	args: { label: "Actions", items: actions },
+	args: { activator: <Button>Actions</Button>, items: actions },
+};
+
+export const IconActivator: Story = {
+	args: {
+		activator: (
+			<Button variant="icon" aria-label="More actions">
+				<IconDots size={16} />
+			</Button>
+		),
+		items: actions,
+	},
 };
 
 export const Selection: Story = {
-	args: { items: [] },
+	args: { activator: <Button>Menu</Button>, items: [] },
 	render: () => (
 		<Flex css={{ gap: "16px" }}>
-			<MenuButton
-				label="Sort by"
+			<Menu
+				activator={<Button>Sort by</Button>}
 				items={sort}
 				selectionMode="single"
 				defaultSelectedKeys={["date"]}
 			/>
-			<MenuButton
-				label="View"
+			<Menu
+				activator={<Button>View</Button>}
 				items={view}
 				selectionMode="multiple"
 				defaultSelectedKeys={["sidebar", "toolbar", "status"]}
@@ -82,7 +94,7 @@ const everything: MenuItemType[] = [
 
 export const TrayItems: Story = {
 	args: {
-		label: "Actions",
+		activator: <Button>Actions</Button>,
 		items: actions.slice(0, 3),
 		tray: { items: [{ id: "delete", content: "Delete", keyCode: ["backspace"] }] },
 	},
@@ -90,7 +102,7 @@ export const TrayItems: Story = {
 
 export const TrayContent: Story = {
 	args: {
-		label: "Sort by",
+		activator: <Button>Sort by</Button>,
 		items: sort,
 		selectionMode: "single",
 		defaultSelectedKeys: ["date"],
@@ -114,24 +126,24 @@ const everythingInTray: MenuItemType[] = [
 ];
 
 export const KitchenSink: Story = {
-	args: { items: [] },
+	args: { activator: <Button>Menu</Button>, items: [] },
 	render: () => (
 		<Flex css={{ gap: "16px" }}>
-			<MenuButton
-				label="View"
+			<Menu
+				activator={<Button>View</Button>}
 				items={everything}
 				selectionMode="multiple"
 				defaultSelectedKeys={["sidebar", "grid", "status", "preview"]}
 			/>
-			<MenuButton
-				label="View with tray items"
+			<Menu
+				activator={<Button>View with tray items</Button>}
 				items={everything}
 				tray={{ items: everythingInTray }}
 				selectionMode="multiple"
 				defaultSelectedKeys={["sidebar", "grid", "status", "preview", "fullscreen"]}
 			/>
-			<MenuButton
-				label="View with tray content"
+			<Menu
+				activator={<Button>View with tray content</Button>}
 				items={everything}
 				tray={({ close }) => (
 					<Flex css={{ gap: "8px", justifyContent: "flex-end" }}>
