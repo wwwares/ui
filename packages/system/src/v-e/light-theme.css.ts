@@ -17,6 +17,10 @@ export const lightTheme = createTheme(themeContract, {
 			default: tailwindColors.black,
 			inverted: tailwindColors.stone[50],
 			invalid: tailwindColors.red[700],
+			interactive: {
+				primary: tailwindColors.blue[700],
+				danger: tailwindColors.red[700],
+			},
 			feedback: {
 				success: {
 					default: tailwindColors.green[800],

@@ -327,6 +327,11 @@ export const themeContract = createThemeContract({
 			inverted: "",
 			/** Colors a field's error message. */
 			invalid: "",
+			/** Colors the label and icon of a ghost button. */
+			interactive: {
+				primary: "",
+				danger: "",
+			},
 			feedback: {
 				success: {
 					default: "",
