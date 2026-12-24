@@ -11,6 +11,8 @@ import { Keycode, type KeyName } from "../keycode";
 interface MenuItemType {
 	content: string;
 	icon?: ReactNode;
+	/** Makes the item a link */
+	href?: RACMenuItemProps["href"];
 	isDisabled?: RACMenuItemProps["isDisabled"];
 	onAction?: RACMenuItemProps["onAction"];
 	id: Key;
@@ -29,6 +31,7 @@ function MenuItem(props: MenuItemProps) {
 			id={item.id}
 			textValue={item.content}
 			className={listStyles.item}
+			href={item.href}
 			isDisabled={item.isDisabled}
 			onAction={item.onAction}
 		>

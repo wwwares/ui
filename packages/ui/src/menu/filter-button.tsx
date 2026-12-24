@@ -15,16 +15,18 @@ import { Button } from "../button";
 import { Divider } from "../divider";
 import type { MenuItemType } from "./menu-item";
 
+type FilterItem = Pick<MenuItemType, "id" | "content" | "icon" | "isDisabled">;
+
 interface FilterButtonProps {
 	label?: string;
-	items: MenuItemType[];
+	items: FilterItem[];
 	defaultSelectedKeys?: Iterable<Key>;
 	onApply?: (keys: Set<Key>) => void;
 }
 
 const s = filterButtonStyles;
 
-const toSet = (keys: Selection, items: MenuItemType[]): Set<Key> =>
+const toSet = (keys: Selection, items: FilterItem[]): Set<Key> =>
 	keys === "all" ? new Set(items.map((i) => i.id)) : new Set(keys);
 
 function FilterButton({

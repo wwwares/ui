@@ -56,6 +56,17 @@ export const IconActivator: Story = {
 	},
 };
 
+export const Links: Story = {
+	args: {
+		activator: <Button>Go to</Button>,
+		items: [
+			{ id: "home", content: "Home", href: "#home" },
+			{ id: "settings", content: "Settings", href: "#settings" },
+			{ id: "sign-out", content: "Sign out" },
+		],
+	},
+};
+
 export const Selection: Story = {
 	args: { activator: <Button>Menu</Button>, items: [] },
 	render: () => (
