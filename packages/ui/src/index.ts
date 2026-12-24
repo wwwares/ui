@@ -15,6 +15,7 @@ export * from "./menu";
 export * from "./modal";
 export * from "./progress-bar";
 export * from "./radio";
+export * from "./router";
 export * from "./segmented-control";
 export * from "./select";
 export * from "./slider";
