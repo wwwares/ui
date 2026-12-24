@@ -7,6 +7,7 @@
 - `bg.surface.*`: planes named by role (page, nav, card, floating, modal). each theme orders them independently
 - `bg.fill.*`: structure within a surface (chrome, band, tray) plus translucent `hover` and `pressed` states
 - `item.highlighted` (bg, border, shadow): hovered or focused menu item
+- `item.current` (bg, border): link to the page you're on, in a menu or a side nav
 
 18 22 26 30 34 38
 
@@ -16,6 +17,7 @@
 - Fix a shared problem in the tokens, the contract or a recipe. Don't add a class to one component to work around it.
 - Every selected control uses the `ridge.primary` tokens.
 - Menu and listbox rows use the `item` tokens.
+- Keep links and actions in separate menus.
 - Keycodes are translucent, which lets one style work on every surface and in both themes.
 - The menu and the filter button share `popoverStyles` for the surface, `raised` and `tray`.
 - The menu, the filter button and the grid list share `listStyles` for the rows and the tick.

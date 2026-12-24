@@ -450,9 +450,11 @@ export const themeContract = createThemeContract({
 				hover: "",
 				pressed: "",
 			},
-			/** Hovered or focused item in a menu or listbox */
 			item: {
+				/** Hovered or focused item in a menu or listbox */
 				highlighted: "",
+				/** Link to the page you're on */
+				current: "",
 			},
 		},
 		borders: {
@@ -471,10 +473,12 @@ export const themeContract = createThemeContract({
 				/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
 				fold: "",
 			},
+			/** `innerEdge` and `currentInnerEdge` can be one color or a color for each edge, e.g. `white transparent black`. */
 			item: {
 				highlighted: "",
-				/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
 				innerEdge: "",
+				current: "",
+				currentInnerEdge: "",
 			},
 			feedback: {
 				success: {

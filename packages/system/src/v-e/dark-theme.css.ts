@@ -127,6 +127,7 @@ export const darkTheme = createTheme(themeContract, {
 			},
 			item: {
 				highlighted: `linear-gradient(${withLighten(tailwindColors.neutral[800], 9)}, ${withLighten(tailwindColors.neutral[800], 4)})`,
+				current: `linear-gradient(${withOpacity(tailwindColors.blue[500], 30)}, ${withOpacity(tailwindColors.blue[500], 20)})`,
 			},
 		},
 		borders: {
@@ -145,6 +146,8 @@ export const darkTheme = createTheme(themeContract, {
 			item: {
 				highlighted: withOpacity(tailwindColors.white, 10),
 				innerEdge: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.white, 3)}`,
+				current: withOpacity(tailwindColors.blue[400], 35),
+				currentInnerEdge: `${withOpacity(tailwindColors.white, 10)} transparent ${withOpacity(tailwindColors.white, 3)}`,
 			},
 			feedback: {
 				success: {

@@ -128,6 +128,7 @@ export const lightTheme = createTheme(themeContract, {
 			},
 			item: {
 				highlighted: `linear-gradient(color-mix(in oklab, ${tailwindColors.zinc[50]}, ${tailwindColors.zinc[100]}), color-mix(in oklab, ${tailwindColors.zinc[100]} 60%, ${tailwindColors.zinc[200]}))`,
+				current: `linear-gradient(color-mix(in oklab, ${tailwindColors.blue[50]} 60%, ${tailwindColors.white}), color-mix(in oklab, ${tailwindColors.blue[100]} 70%, ${tailwindColors.blue[200]}))`,
 			},
 		},
 		borders: {
@@ -149,6 +150,8 @@ export const lightTheme = createTheme(themeContract, {
 			item: {
 				highlighted: tailwindColors.zinc[300],
 				innerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
+				current: `color-mix(in oklab, ${tailwindColors.blue[200]}, ${tailwindColors.blue[300]})`,
+				currentInnerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
 			},
 			feedback: {
 				success: {

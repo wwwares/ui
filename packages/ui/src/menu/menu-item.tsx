@@ -8,16 +8,23 @@ import { listStyles } from "@wwwares/ui-system";
 import type { ReactNode } from "react";
 import { Keycode, type KeyName } from "../keycode";
 
-interface MenuItemType {
+type MenuItemLink =
+	| {
+			/** Makes the item a link */
+			href: string;
+			/** Highlights the link to the page you're on */
+			isCurrent?: boolean;
+	  }
+	| { href?: undefined; isCurrent?: undefined };
+
+type MenuItemType = {
 	content: string;
 	icon?: ReactNode;
-	/** Makes the item a link */
-	href?: RACMenuItemProps["href"];
 	isDisabled?: RACMenuItemProps["isDisabled"];
 	onAction?: RACMenuItemProps["onAction"];
 	id: Key;
 	keyCode?: KeyName[];
-}
+} & MenuItemLink;
 
 interface MenuItemProps extends RACMenuItemProps {
 	item: MenuItemType;
@@ -34,6 +41,14 @@ function MenuItem(props: MenuItemProps) {
 			href={item.href}
 			isDisabled={item.isDisabled}
 			onAction={item.onAction}
+			// React Aria drops `aria-current` from menu items.
+			render={(domProps) =>
+				"href" in domProps ? (
+					<a {...domProps} aria-current={item.isCurrent ? "page" : undefined} />
+				) : (
+					<div {...domProps} />
+				)
+			}
 		>
 			{({ isSelected, selectionMode }) => (
 				<>

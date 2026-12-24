@@ -61,8 +61,9 @@ export const Links: Story = {
 		activator: <Button>Go to</Button>,
 		items: [
 			{ id: "home", content: "Home", href: "#home" },
+			{ id: "invoices", content: "Invoices", href: "#invoices", isCurrent: true },
+			{ id: "customers", content: "Customers", href: "#customers" },
 			{ id: "settings", content: "Settings", href: "#settings" },
-			{ id: "sign-out", content: "Sign out" },
 		],
 	},
 };

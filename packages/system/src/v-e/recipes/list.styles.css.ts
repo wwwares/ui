@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { themeContract } from "../contract.css";
-import { selectors } from "../selectors";
+import { is, selectors } from "../selectors";
 import { innerEdge } from "./_edge";
 import { currentInnerEdge } from "./_inner-edge.css";
 
@@ -31,6 +31,19 @@ const item = style({
 			border: `1px solid ${themeContract.semantic.borders.item.highlighted}`,
 			boxShadow: themeContract.semantic.shadows.item.highlighted,
 			background: themeContract.semantic.bg.item.highlighted,
+		},
+		// The current page keeps its color under the pointer.
+		[selectors.current]: {
+			vars: { [currentInnerEdge]: themeContract.semantic.borders.item.currentInnerEdge },
+			color: themeContract.semantic.text.default,
+			fontWeight: 700,
+			border: `1px solid ${themeContract.semantic.borders.item.current}`,
+			boxShadow: "none",
+			background: themeContract.semantic.bg.item.current,
+		},
+		[`&${is.current}${is.focusVisible}`]: {
+			outline: `dotted thin ${themeContract.semantic.text.default}`,
+			outlineOffset: "1px",
 		},
 		[selectors.disabled]: {
 			opacity: 0.5,
