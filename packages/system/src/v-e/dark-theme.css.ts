@@ -144,10 +144,14 @@ export const darkTheme = createTheme(themeContract, {
 				fold: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.black, 50)}`,
 			},
 			item: {
-				highlighted: withOpacity(tailwindColors.white, 10),
-				innerEdge: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.white, 3)}`,
-				current: withOpacity(tailwindColors.blue[400], 35),
-				currentInnerEdge: `${withOpacity(tailwindColors.white, 10)} transparent ${withOpacity(tailwindColors.white, 3)}`,
+				highlighted: {
+					default: withOpacity(tailwindColors.white, 10),
+					innerEdge: `${withOpacity(tailwindColors.white, 8)} transparent ${withOpacity(tailwindColors.white, 3)}`,
+				},
+				current: {
+					default: withOpacity(tailwindColors.blue[400], 35),
+					innerEdge: `${withOpacity(tailwindColors.white, 10)} transparent ${withOpacity(tailwindColors.white, 3)}`,
+				},
 			},
 			feedback: {
 				success: {

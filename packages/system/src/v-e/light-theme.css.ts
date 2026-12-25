@@ -148,10 +148,14 @@ export const lightTheme = createTheme(themeContract, {
 				fold: "#e9e9e9",
 			},
 			item: {
-				highlighted: tailwindColors.zinc[300],
-				innerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
-				current: `color-mix(in oklab, ${tailwindColors.blue[200]}, ${tailwindColors.blue[300]})`,
-				currentInnerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
+				highlighted: {
+					default: tailwindColors.zinc[300],
+					innerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
+				},
+				current: {
+					default: `color-mix(in oklab, ${tailwindColors.blue[200]}, ${tailwindColors.blue[300]})`,
+					innerEdge: `${tailwindColors.white} transparent ${withOpacity(tailwindColors.white, 50)}`,
+				},
 			},
 			feedback: {
 				success: {

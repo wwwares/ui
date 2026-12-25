@@ -473,12 +473,10 @@ export const themeContract = createThemeContract({
 				/** Themes can give one color or a color for each edge, e.g. `white transparent black`. */
 				fold: "",
 			},
-			/** `innerEdge` and `currentInnerEdge` can be one color or a color for each edge, e.g. `white transparent black`. */
+			/** `innerEdge` can be one color or a color for each edge, e.g. `white transparent black`. */
 			item: {
-				highlighted: "",
-				innerEdge: "",
-				current: "",
-				currentInnerEdge: "",
+				highlighted: { default: "", innerEdge: "" },
+				current: { default: "", innerEdge: "" },
 			},
 			feedback: {
 				success: {

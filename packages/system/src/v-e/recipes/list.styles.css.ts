@@ -27,17 +27,17 @@ const item = style({
 	selectors: {
 		// A clicked row keeps focus, and shouldn't stay highlighted.
 		[`${selectors.hover}, ${selectors.focusVisible}`]: {
-			vars: { [currentInnerEdge]: themeContract.semantic.borders.item.innerEdge },
-			border: `1px solid ${themeContract.semantic.borders.item.highlighted}`,
+			vars: { [currentInnerEdge]: themeContract.semantic.borders.item.highlighted.innerEdge },
+			border: `1px solid ${themeContract.semantic.borders.item.highlighted.default}`,
 			boxShadow: themeContract.semantic.shadows.item.highlighted,
 			background: themeContract.semantic.bg.item.highlighted,
 		},
 		// The current page keeps its color under the pointer.
 		[selectors.current]: {
-			vars: { [currentInnerEdge]: themeContract.semantic.borders.item.currentInnerEdge },
+			vars: { [currentInnerEdge]: themeContract.semantic.borders.item.current.innerEdge },
 			color: themeContract.semantic.text.default,
 			fontWeight: 700,
-			border: `1px solid ${themeContract.semantic.borders.item.current}`,
+			border: `1px solid ${themeContract.semantic.borders.item.current.default}`,
 			boxShadow: "none",
 			background: themeContract.semantic.bg.item.current,
 		},

@@ -44,19 +44,19 @@ const item = style({
 	"::before": innerEdge(radii.md, "0s"),
 	selectors: {
 		[`${selectors.hover}, ${selectors.focusVisible}`]: {
-			vars: { [currentInnerEdge]: semantic.borders.item.innerEdge },
+			vars: { [currentInnerEdge]: semantic.borders.item.highlighted.innerEdge },
 			color: semantic.text.label,
 			background: semantic.bg.item.highlighted,
-			border: `1px solid ${semantic.borders.item.highlighted}`,
+			border: `1px solid ${semantic.borders.item.highlighted.default}`,
 			boxShadow: semantic.shadows.item.highlighted,
 		},
 		// The current page keeps its color under the pointer.
 		[selectors.current]: {
-			vars: { [currentInnerEdge]: semantic.borders.item.currentInnerEdge },
+			vars: { [currentInnerEdge]: semantic.borders.item.current.innerEdge },
 			color: semantic.text.default,
 			fontWeight: 700,
 			background: semantic.bg.item.current,
-			border: `1px solid ${semantic.borders.item.current}`,
+			border: `1px solid ${semantic.borders.item.current.default}`,
 			boxShadow: "none",
 		},
 		[`&${is.current}${is.focusVisible}`]: {
